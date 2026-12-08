@@ -1,0 +1,676 @@
+/* ============================================================================
+   TEMPLATE 08: CYBERPUNK RESTAURANT — "NEO-TOKYO SYNTH 2099" DESIGN SYSTEM
+   Readability-First Dark Palette (WCAG AAA >13:1 Body Text Contrast):
+     - Deep Cyber Night Void: #060713
+     - Matte Tactical HUD Panel: #0C0F24
+     - Elevated Terminal Surface: #121735
+     - Neon Purple Primary Accent: #B026FF (Soft #D8B4FE)
+     - Electric Blue Secondary Accent: #00F0FF (Soft #7DD3FC)
+     - Crisp High-Legibility Foreground: #F8FAFC
+     - Readable Cool Slate Copy: #CBD5E1
+   Futuristic Typography:
+     - Futuristic Display: 'Syne', 'Space Grotesk', sans-serif
+     - Clean Body Copy: 'Space Grotesk', 'Be Vietnam Pro', sans-serif
+     - HUD Telemetry Mono: 'JetBrains Mono', monospace
+   Layout Architecture:
+     - Chamfered Polygon HUD Terminal Header + Data Cartridge Order Pod
+   ============================================================================ */
+
+.cyberRoot {
+  --cp-void: #060713;
+  --cp-panel: #0c0f24;
+  --cp-panel-hi: #121735;
+  --cp-purple: #b026ff;
+  --cp-purple-soft: #d8b4fe;
+  --cp-cyan: #00f0ff;
+  --cp-cyan-soft: #7dd3fc;
+  --cp-text: #f8fafc;
+  --cp-copy: #cbd5e1;
+  --cp-muted: #94a3b8;
+  --cp-border: rgba(0, 240, 255, 0.24);
+  --cp-border-purple: rgba(176, 38, 255, 0.42);
+  --cp-display: 'Syne', 'Space Grotesk', sans-serif;
+  --cp-sans: 'Space Grotesk', 'Be Vietnam Pro', -apple-system, sans-serif;
+  --cp-mono: 'JetBrains Mono', monospace;
+
+  min-height: 100vh;
+  background-color: var(--cp-void);
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 38, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--cp-text);
+  font-family: var(--cp-sans);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================================
+   SECTOR-08 TELEMETRY BAR & CHAMFERED HUD COMMAND HEADER
+   ============================================================================ */
+.telemetryTopStrip {
+  background: linear-gradient(90deg, #130926 0%, #08192e 100%);
+  border-bottom: 1px solid var(--cp-border-purple);
+  color: var(--cp-cyan-soft);
+  font-family: var(--cp-mono);
+  font-size: 11.8px;
+  padding: 7px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hudCommandHeader {
+  position: sticky;
+  top: 0;
+  z-index: 55;
+  background: rgba(6, 7, 19, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cp-border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.hudHeaderInner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 13px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.cyberBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--cp-text);
+}
+
+.cyberCoreHex {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #b026ff 0%, #00f0ff 100%);
+  clip-path: polygon(20% 0%, 100% 0%, 100% 80%, 80% 100%, 0% 100%, 0% 20%);
+  color: #060713;
+  font-family: var(--cp-mono);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cyberBrandName {
+  font-family: var(--cp-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--cp-text);
+  display: block;
+  line-height: 1.1;
+}
+
+.cyberBrandSub {
+  font-family: var(--cp-mono);
+  font-size: 10.5px;
+  color: var(--cp-cyan);
+  letter-spacing: 0.12em;
+}
+
+.hudTabsNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hudTabLink {
+  text-decoration: none;
+  font-family: var(--cp-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cp-copy);
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.hudTabLink:hover {
+  color: var(--cp-cyan);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+.hudTabLinkActive {
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.28), rgba(0, 240, 255, 0.22));
+  border-color: var(--cp-cyan);
+  color: #ffffff;
+}
+
+.hudRightCluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobileHudBtn {
+  display: none;
+}
+
+/* ============================================================================
+   CONTAINERS, SECTIONS & NEON HOVER BUTTONS
+   ============================================================================ */
+.mainTerminal {
+  flex: 1;
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 26px;
+  position: relative;
+  z-index: 2;
+}
+
+.sectionVoid {
+  position: relative;
+  padding: 82px 0;
+  border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+  overflow: hidden;
+}
+
+.sectionMatrix {
+  position: relative;
+  padding: 82px 0;
+  background: linear-gradient(180deg, rgba(18, 23, 53, 0.65) 0%, rgba(12, 15, 36, 0.85) 100%);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.22);
+  overflow: hidden;
+}
+
+.hudChipEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--cp-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cp-cyan);
+  background: rgba(0, 240, 255, 0.09);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.futuristicHeading {
+  font-family: var(--cp-display);
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--cp-text);
+  margin: 0 0 14px;
+}
+
+.readableLead {
+  font-size: 15.8px;
+  line-height: 1.72;
+  color: var(--cp-copy);
+  max-width: 650px;
+  margin: 0;
+}
+
+.neonBtn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 6px;
+  border: 1px solid var(--cp-border);
+  background: var(--cp-panel);
+  color: var(--cp-text);
+  font-family: var(--cp-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    background 200ms ease,
+    transform 180ms ease;
+}
+
+.neonBtn:hover {
+  border-color: var(--cp-cyan);
+  background: var(--cp-panel-hi);
+  color: #ffffff;
+  box-shadow:
+    0 0 16px rgba(0, 240, 255, 0.32),
+    0 0 26px rgba(176, 38, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.neonBtnPurple {
+  background: linear-gradient(135deg, #9333ea 0%, #7e22ce 100%);
+  border-color: #c084fc;
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(176, 38, 255, 0.34);
+}
+
+.neonBtnPurple:hover {
+  background: linear-gradient(135deg, #a855f7 0%, #0284c7 100%);
+  border-color: var(--cp-cyan);
+  box-shadow:
+    0 0 22px rgba(176, 38, 255, 0.55),
+    0 0 26px rgba(0, 240, 255, 0.35);
+}
+
+.neonBtnCyan {
+  background: rgba(0, 240, 255, 0.14);
+  border-color: var(--cp-cyan);
+  color: var(--cp-cyan);
+}
+
+.neonBtnCyan:hover {
+  background: var(--cp-cyan);
+  color: #060713;
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.52);
+}
+
+/* ============================================================================
+   1. CYBERPUNK HOLOGRAPHIC TERMINAL HERO + PARTICLE BACKGROUND
+   ============================================================================ */
+.cyberHeroSection {
+  position: relative;
+  padding: 68px 0 84px;
+  border-bottom: 1px solid var(--cp-border-purple);
+  background:
+    radial-gradient(circle at 78% 24%, rgba(176, 38, 255, 0.2), transparent 44%),
+    radial-gradient(circle at 18% 76%, rgba(0, 240, 255, 0.14), transparent 42%),
+    var(--cp-void);
+  overflow: hidden;
+}
+
+.heroHudGrid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.heroSciFiTitle {
+  font-family: var(--cp-display);
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 800;
+  line-height: 1.14;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+.holoViewportFrame {
+  position: relative;
+  background: var(--cp-panel);
+  border: 1.5px solid var(--cp-cyan);
+  clip-path: polygon(22px 0%, 100% 0%, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0% 100%, 0% 22px);
+  padding: 14px;
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.72),
+    0 0 32px rgba(176, 38, 255, 0.22);
+}
+
+.holoHeroImg {
+  width: 100%;
+  aspect-ratio: 4 / 3.5;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+.telemetryReadoutRow {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 240, 255, 0.2);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ============================================================================
+   2. INTERACTIVE RAMEN BROTH TELEMETRY SYNTHESIZER
+   ============================================================================ */
+.synthConsoleGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  margin-top: 28px;
+  align-items: center;
+}
+
+.telemetryGaugeBar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.telemetryGaugeFill {
+  height: 100%;
+  background: linear-gradient(90deg, #b026ff 0%, #00f0ff 100%);
+  transition: width 320ms ease;
+}
+
+/* ============================================================================
+   3. HIGH-LEGIBILITY CYBER MENU GRID & NEON HOVER CARDS
+   ============================================================================ */
+.cyberFilterDeck {
+  margin: 26px 0 26px;
+  padding: 16px 20px;
+  background: var(--cp-panel);
+  border: 1px solid var(--cp-border);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cyberCatRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cyberCatTab {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: var(--cp-void);
+  color: var(--cp-copy);
+  font-family: var(--cp-mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.cyberCatTab:hover {
+  border-color: var(--cp-cyan);
+  color: #ffffff;
+}
+
+.cyberCatTabActive {
+  background: linear-gradient(135deg, rgba(176, 38, 255, 0.35), rgba(0, 240, 255, 0.25));
+  border-color: var(--cp-cyan);
+  color: #ffffff;
+}
+
+.cyberDishGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.cyberDishImgWrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #060713;
+}
+
+.cyberDishImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms ease;
+}
+
+.cyberDishImgWrap:hover .cyberDishImg {
+  transform: scale(1.06);
+}
+
+.cyberCardBody {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cyberDishLink {
+  font-family: var(--cp-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.cyberDishLink:hover {
+  color: var(--cp-cyan);
+}
+
+.elixirPairingBox {
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: rgba(176, 38, 255, 0.12);
+  border-left: 3px solid var(--cp-purple);
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+.cyberCardFooter {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.priceElectric {
+  font-family: var(--cp-mono);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--cp-cyan);
+}
+
+/* ============================================================================
+   4. HUD PANELS, POD BOOKING, DATA CARTRIDGE DRAWER & FOOTER
+   ============================================================================ */
+.hudPanel {
+  background: var(--cp-panel);
+  border: 1px solid var(--cp-border);
+  border-radius: 10px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.twoColHud {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.threeColHud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.podZoneBtn {
+  width: 100%;
+  text-align: left;
+  background: var(--cp-panel);
+  border: 1.5px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  padding: 13px;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 12px;
+  color: var(--cp-text);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.podZoneBtn:hover {
+  border-color: var(--cp-cyan);
+}
+
+.podZoneSelected {
+  border-color: var(--cp-purple);
+  background: rgba(176, 38, 255, 0.12);
+  box-shadow: 0 0 18px rgba(176, 38, 255, 0.24);
+}
+
+.podZoneThumb {
+  width: 92px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.fieldTwoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fieldLabel {
+  display: block;
+  font-family: var(--cp-mono);
+  font-size: 11.5px;
+  color: var(--cp-cyan-soft);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.hudInput,
+.hudSelect,
+.hudTextarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+  background: #070918;
+  color: #f8fafc;
+  font-family: var(--cp-sans);
+  font-size: 14.5px;
+  padding: 10px 13px;
+}
+
+.hudInput:focus,
+.hudSelect:focus,
+.hudTextarea:focus {
+  outline: none;
+  border-color: var(--cp-cyan);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.22);
+}
+
+.hudTextarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.detailSplit {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  padding: 28px 0 76px;
+  align-items: start;
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 4, 12, 0.72);
+  z-index: 95;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cartridgeDrawer {
+  width: min(430px, 94vw);
+  height: 100%;
+  background: #0a0d20;
+  border-left: 2px solid var(--cp-cyan);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.cyberFooter {
+  background: #04050e;
+  border-top: 2px solid var(--cp-purple);
+  padding: 56px 0 38px;
+}
+
+.footerCols {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 32px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hudTabsNav {
+    display: none;
+  }
+
+  .mobileHudBtn {
+    display: inline-flex;
+  }
+
+  .heroHudGrid,
+  .synthConsoleGrid,
+  .twoColHud,
+  .threeColHud,
+  .detailSplit,
+  .footerCols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .sectionVoid,
+  .sectionMatrix {
+    padding: 58px 0;
+  }
+
+  .cyberDishGrid,
+  .fieldTwoCol,
+  .telemetryReadoutRow {
+    grid-template-columns: 1fr;
+  }
+
+  .hudInput,
+  .hudSelect,
+  .hudTextarea {
+    font-size: 16px;
+  }
+}

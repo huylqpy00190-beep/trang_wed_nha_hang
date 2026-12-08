@@ -1,0 +1,173 @@
+/* ============================================================================
+   TEMPLATE 03: ITALIAN RUSTIC — BESPOKE MOTION SYSTEM
+   Effects:
+   1. Staggered Text (TuscanStaggerText — Word-by-word warm editorial rise)
+   2. Organic Motion (TuscanOrganicFloat — Gentle Tuscan breeze & morphing arch)
+   3. Image Reveal (TuscanArchImageReveal — Romanesque Terracotta Archway unveil)
+   ============================================================================ */
+
+/* 1. Staggered Text */
+.staggerContainer {
+  display: inline;
+}
+
+.staggerWordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+}
+
+.staggerWordInner {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 88%, 0) rotate(1.6deg);
+  transition:
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--it-word-delay, 0ms);
+}
+
+.staggerWordVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+/* 2. Organic Motion — Gentle Mediterranean Breeze & Organic Blob/Seal Sway */
+@keyframes tuscanBreezeFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1.1deg);
+  }
+}
+
+@keyframes tuscanOrganicMorph {
+  0%,
+  100% {
+    border-radius: 54% 46% 49% 51% / 52% 48% 52% 48%;
+  }
+  50% {
+    border-radius: 46% 54% 53% 47% / 47% 55% 45% 53%;
+  }
+}
+
+.organicFloatWrap {
+  animation: tuscanBreezeFloat var(--it-float-dur, 6.4s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.organicMorphBadge {
+  animation:
+    tuscanBreezeFloat 5.8s ease-in-out infinite,
+    tuscanOrganicMorph 8.5s ease-in-out infinite;
+}
+
+.organicSectionReveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.99);
+  transition:
+    opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--it-delay, 0ms);
+}
+
+.organicSectionVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 3. Image Reveal — Sunlit Tuscan Archway & Terracotta Shutter Unveil */
+.archRevealFrame {
+  position: relative;
+  overflow: hidden;
+  background: #e5d7c1;
+  border: 1px solid rgba(92, 61, 46, 0.22);
+}
+
+.shapeRomanArch {
+  border-radius: 180px 180px 16px 16px;
+}
+
+.shapeRusticCard {
+  border-radius: 18px;
+}
+
+.shapeTerracottaOval {
+  border-radius: 140px;
+}
+
+.archRevealImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(100% 0% 0% 0%);
+  transform: scale(1.09);
+  transition:
+    clip-path 980ms cubic-bezier(0.19, 1, 0.22, 1),
+    transform 1250ms cubic-bezier(0.19, 1, 0.22, 1);
+  transition-delay: var(--it-delay, 0ms);
+}
+
+.archRevealImgOpen {
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1);
+}
+
+.archRevealFrame:hover .archRevealImgOpen {
+  transform: scale(1.04);
+}
+
+.terracottaSunVeil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(182, 70, 42, 0.28) 0%,
+    rgba(247, 241, 229, 0.06) 60%,
+    transparent 100%
+  );
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity 920ms ease;
+  transition-delay: var(--it-delay, 0ms);
+}
+
+.terracottaSunVeilCleared {
+  opacity: 0;
+}
+
+.innerArchStitch {
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed rgba(247, 241, 229, 0.65);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .staggerWordInner,
+  .organicSectionReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .organicFloatWrap,
+  .organicMorphBadge {
+    animation: none;
+  }
+
+  .archRevealImg {
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+
+  .terracottaSunVeil {
+    opacity: 0;
+  }
+}

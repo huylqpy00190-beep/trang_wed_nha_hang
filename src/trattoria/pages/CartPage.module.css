@@ -1,0 +1,226 @@
+.cartGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.itemsPanel {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  padding: 26px 28px;
+}
+
+.panelTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--c-border);
+  font-family: var(--f-heading);
+}
+
+.clearBtn {
+  background: none;
+  border: none;
+  color: var(--c-error);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.lineItem {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: 18px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #e7dcc9;
+}
+
+.lineThumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.lineName {
+  font-family: var(--f-heading);
+  font-size: 17.5px;
+  font-weight: 500;
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.lineName:hover {
+  color: var(--c-primary);
+}
+
+.lineOpts {
+  font-size: 13.5px;
+  color: var(--c-muted);
+  margin-top: 4px;
+}
+
+.lineNote {
+  font-size: 13px;
+  color: var(--c-accent);
+  font-style: italic;
+  margin-top: 3px;
+}
+
+.unitMuted {
+  font-size: 13px;
+  color: var(--c-muted);
+  margin-top: 4px;
+}
+
+.lineControls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.qtyStepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cbb9a1;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.qtyStepper button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.qtyStepper button:hover {
+  background: var(--c-surface);
+}
+
+.qtyStepper span {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.qtyTick {
+  display: inline-block;
+  animation: cartQtyPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cartQtyPop {
+  from {
+    transform: translateY(4px) scale(0.88);
+    opacity: 0.45;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.lineSum {
+  font-family: var(--f-heading);
+  font-size: 17px;
+  color: var(--c-primary);
+  min-width: 96px;
+  text-align: right;
+}
+
+.deleteBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--c-muted);
+  cursor: pointer;
+}
+
+.deleteBtn:hover {
+  color: var(--c-error);
+  background: #fdf2f2;
+  border-color: rgba(176, 46, 38, 0.25);
+}
+
+.summaryCard {
+  position: sticky;
+  top: 94px;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.voucherBox {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.costLines {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.costLines > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.grandRow {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--c-text);
+  font-family: var(--f-heading);
+  font-size: 20px;
+}
+
+.grandRow strong:last-child {
+  color: var(--c-primary);
+}
+
+@media (max-width: 960px) {
+  .cartGrid {
+    grid-template-columns: 1fr;
+  }
+  .summaryCard {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .itemsPanel {
+    padding: 20px 16px;
+  }
+  .lineItem {
+    grid-template-columns: 76px 1fr;
+    gap: 12px;
+  }
+  .lineThumb {
+    width: 76px;
+    height: 76px;
+  }
+  .lineControls {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+}

@@ -1,0 +1,730 @@
+/* ============================================================================
+   TEMPLATE 06: SEAFOOD OCEAN — "HẢI TRÌNH ĐẠI DƯƠNG" DESIGN SYSTEM
+   Palette:
+     - Crisp Seafoam White: #F2F9FC
+     - Pure Pearl White: #FFFFFF
+     - Deep Admiral Navy: #071D33 (Secondary Navy #0D2E4D)
+     - Ocean Azure Blue: #0284C7
+     - Reef Turquoise Accent: #0D9488
+     - Driftwood Slate Muted: #4B667C
+   Typography:
+     - Maritime Editorial Serif: 'Playfair Display', Georgia, serif
+     - Crisp Coastal Sans: 'Manrope', 'Be Vietnam Pro', sans-serif
+     - Harbor Catch Telemetry: 'IBM Plex Mono', monospace
+   Layout Architecture:
+     - Dual-Tier Live Boat Catch Harbor Ticker + Yacht-Deck Wave Header
+     - Panoramic Coastal Horizon Hero with Animated Multi-Layer SVG Waves
+       & Floating Buoyant Telemetry (Zero similarity to Burger Hero!)
+   ============================================================================ */
+
+.seafoodRoot {
+  --sf-foam: #f2f9fc;
+  --sf-white: #ffffff;
+  --sf-navy: #071d33;
+  --sf-navy-mid: #0d2e4d;
+  --sf-ocean: #0284c7;
+  --sf-ocean-deep: #0369a1;
+  --sf-ocean-soft: rgba(2, 132, 199, 0.1);
+  --sf-teal: #0d9488;
+  --sf-coral: #e85d3f;
+  --sf-muted: #4b667c;
+  --sf-border: rgba(7, 29, 51, 0.12);
+  --sf-border-ocean: rgba(2, 132, 199, 0.32);
+  --sf-serif: 'Playfair Display', Georgia, serif;
+  --sf-sans: 'Manrope', 'Be Vietnam Pro', -apple-system, sans-serif;
+  --sf-mono: 'IBM Plex Mono', monospace;
+
+  min-height: 100vh;
+  background-color: var(--sf-foam);
+  color: var(--sf-navy);
+  font-family: var(--sf-sans);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================================================
+   TIER 1: LIVE HARBOR BOAT CATCH TELEMETRY BAR (ADMIRAL NAVY)
+   TIER 2: COASTAL YACHT-CLUB DECK HEADER (CRISP WHITE & OCEAN BLUE)
+   ============================================================================ */
+.harborTelemetryBar {
+  background: var(--sf-navy);
+  color: #e0f2fe;
+  font-family: var(--sf-mono);
+  font-size: 11.8px;
+  padding: 8px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.yachtDeckHeader {
+  position: sticky;
+  top: 0;
+  z-index: 55;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--sf-border-ocean);
+  box-shadow: 0 8px 24px rgba(7, 29, 51, 0.05);
+}
+
+.yachtHeaderInner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 13px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.harborBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--sf-navy);
+}
+
+.compassCrest {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #071d33 0%, #0284c7 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+}
+
+.brandName {
+  font-family: var(--sf-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--sf-navy);
+  display: block;
+  line-height: 1.15;
+}
+
+.brandTag {
+  font-family: var(--sf-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--sf-ocean);
+  text-transform: uppercase;
+}
+
+.deckNavRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.deckNavLink {
+  text-decoration: none;
+  font-size: 13.8px;
+  font-weight: 600;
+  color: var(--sf-muted);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+.deckNavLink:hover {
+  color: var(--sf-ocean);
+}
+
+.deckNavLinkActive {
+  color: var(--sf-navy);
+  border-bottom-color: var(--sf-ocean);
+  font-weight: 700;
+}
+
+.deckRightActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobileDeckTrigger {
+  display: none;
+}
+
+/* ============================================================================
+   CONTAINERS, WAVE SECTIONS & MARITIME BUTTONS
+   ============================================================================ */
+.mainOceanCanvas {
+  flex: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 26px;
+}
+
+.sectionWhite {
+  padding: 82px 0;
+  background: var(--sf-white);
+  position: relative;
+}
+
+.sectionFoam {
+  padding: 82px 0;
+  background: linear-gradient(180deg, #e8f5fb 0%, #f4fafd 100%);
+  position: relative;
+}
+
+.sectionNavyWave {
+  padding: 84px 0;
+  background: linear-gradient(160deg, #071d33 0%, #0b3358 58%, #0e5a8a 100%);
+  color: #f0f9ff;
+  position: relative;
+}
+
+.oceanEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--sf-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-ocean);
+  background: var(--sf-ocean-soft);
+  border: 1px solid var(--sf-border-ocean);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.maritimeHeading {
+  font-family: var(--sf-serif);
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--sf-navy);
+  margin: 0 0 16px;
+}
+
+.coastalLead {
+  font-size: 16px;
+  line-height: 1.74;
+  color: var(--sf-muted);
+  max-width: 650px;
+  margin: 0;
+}
+
+.oceanBtn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sf-border-ocean);
+  background: var(--sf-white);
+  color: var(--sf-navy);
+  font-family: var(--sf-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    color 240ms ease,
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.oceanBtn:hover {
+  border-color: var(--sf-ocean);
+  color: var(--sf-ocean);
+  transform: translateY(-2px);
+}
+
+.oceanBtnPrimary {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+}
+
+.oceanBtnPrimary:hover {
+  background: linear-gradient(135deg, #0369a1 0%, #071d33 100%);
+  border-color: #071d33;
+  color: #ffffff;
+}
+
+.oceanBtnNavy {
+  background: var(--sf-navy);
+  border-color: var(--sf-navy);
+  color: #ffffff;
+}
+
+.oceanBtnNavy:hover {
+  background: var(--sf-navy-mid);
+  border-color: var(--sf-navy-mid);
+  color: #ffffff;
+}
+
+/* ============================================================================
+   1. PANORAMIC COASTAL WAVE HORIZON HERO (Completely distinct from Burger Hero!)
+   ============================================================================ */
+.coastalHorizonHero {
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.18), transparent 44%),
+    linear-gradient(165deg, #071d33 0%, #0a3154 52%, #0284c7 100%);
+  color: #f0f9ff;
+  padding: 64px 0 0;
+  overflow: hidden;
+}
+
+.horizonTopBanner {
+  max-width: 820px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.horizonHeroTitle {
+  font-family: var(--sf-serif);
+  font-size: clamp(32px, 4.4vw, 54px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+.coastalTriptychWindow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr 0.85fr;
+  gap: 18px;
+  align-items: end;
+  padding-bottom: 24px;
+}
+
+.portholeCard {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 22px 48px rgba(4, 15, 28, 0.42);
+  background: #0a2540;
+}
+
+.portholeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portholeCard:hover .portholeImg {
+  transform: scale(1.05);
+}
+
+.portholeOverlayTag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(7, 29, 51, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  color: #f0f9ff;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.floatingBuoyPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--sf-navy);
+  border: 1px solid rgba(2, 132, 199, 0.35);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgba(7, 29, 51, 0.18);
+}
+
+.buoyRow {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+/* ============================================================================
+   2. DAILY BOAT CATCH BOARD & LIVE TANK SEAFOOD MENU
+   ============================================================================ */
+.catchManifestGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.manifestCard {
+  background: var(--sf-white);
+  border: 1px solid var(--sf-border-ocean);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 10px 26px rgba(7, 29, 51, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menuToolbar {
+  margin: 28px 0 26px;
+  padding: 16px 20px;
+  background: var(--sf-foam);
+  border: 1px solid var(--sf-border-ocean);
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.harborCatTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.harborCatBtn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--sf-border);
+  background: var(--sf-white);
+  color: var(--sf-navy);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 220ms ease;
+}
+
+.harborCatBtn:hover {
+  border-color: var(--sf-ocean);
+  color: var(--sf-ocean);
+}
+
+.harborCatBtnActive {
+  background: var(--sf-navy);
+  border-color: var(--sf-navy);
+  color: #ffffff;
+}
+
+.seafoodMarketGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.seafoodTankCard {
+  background: var(--sf-white);
+  border: 1px solid var(--sf-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(7, 29, 51, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 280ms ease,
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.seafoodTankCard:hover {
+  border-color: var(--sf-ocean);
+  transform: translateY(-4px);
+}
+
+.tankImageBox {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e0f2fe;
+}
+
+.tankImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition:
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 360ms ease;
+}
+
+.seafoodTankCard:hover .tankImg {
+  transform: scale(1.05);
+}
+
+.rawCookedTogglePill {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(7, 29, 51, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tankCardBody {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+}
+
+.dishOceanTitle {
+  font-family: var(--sf-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.34;
+  color: var(--sf-navy);
+  text-decoration: none;
+}
+
+.dishOceanTitle:hover {
+  color: var(--sf-ocean);
+}
+
+.weightSelectorStrip {
+  background: var(--sf-foam);
+  border: 1px solid var(--sf-border-ocean);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kgChip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--sf-border-ocean);
+  background: var(--sf-white);
+  color: var(--sf-navy);
+  font-family: var(--sf-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kgChipActive {
+  background: var(--sf-ocean);
+  border-color: var(--sf-ocean);
+  color: #ffffff;
+}
+
+.cardBottomBar {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--sf-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.priceNavy {
+  font-family: var(--sf-serif);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--sf-ocean-deep);
+}
+
+/* ============================================================================
+   3. PANELS, HARBOR DECK BOOKING, DRAWERS & FOOTER
+   ============================================================================ */
+.pearlPanel {
+  background: var(--sf-white);
+  border: 1px solid var(--sf-border);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 12px 28px rgba(7, 29, 51, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.twoColHarbor {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.zoneDeckCard {
+  width: 100%;
+  text-align: left;
+  background: var(--sf-white);
+  border: 1.5px solid var(--sf-border);
+  border-radius: 16px;
+  padding: 13px;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 12px;
+  color: var(--sf-navy);
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+.zoneDeckCardSelected {
+  border-color: var(--sf-ocean);
+  background: #f0f9ff;
+}
+
+.zoneDeckThumb {
+  width: 92px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.fieldTwoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sf-navy-mid);
+  margin-bottom: 5px;
+}
+
+.oceanInput,
+.oceanSelect,
+.oceanTextarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid var(--sf-border-ocean);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--sf-navy);
+  font-family: var(--sf-sans);
+  font-size: 14px;
+  padding: 10px 13px;
+}
+
+.oceanInput:focus,
+.oceanSelect:focus,
+.oceanTextarea:focus {
+  outline: none;
+  border-color: var(--sf-ocean);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.oceanTextarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.detailOceanSplit {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  padding: 28px 0 76px;
+  align-items: start;
+}
+
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 29, 51, 0.52);
+  z-index: 95;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.iceChestDrawer {
+  width: min(430px, 94vw);
+  height: 100%;
+  background: var(--sf-white);
+  border-left: 2px solid var(--sf-ocean);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.navyHarborFooter {
+  background: var(--sf-navy);
+  color: #e0f2fe;
+  padding: 56px 0 40px;
+}
+
+.footerCols {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 32px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .deckNavRow {
+    display: none;
+  }
+
+  .mobileDeckTrigger {
+    display: inline-flex;
+  }
+
+  .coastalTriptychWindow,
+  .catchManifestGrid,
+  .twoColHarbor,
+  .detailOceanSplit,
+  .footerCols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .sectionWhite,
+  .sectionFoam,
+  .sectionNavyWave {
+    padding: 58px 0;
+  }
+
+  .seafoodMarketGrid,
+  .fieldTwoCol {
+    grid-template-columns: 1fr;
+  }
+
+  .oceanInput,
+  .oceanSelect,
+  .oceanTextarea {
+    font-size: 16px;
+  }
+}

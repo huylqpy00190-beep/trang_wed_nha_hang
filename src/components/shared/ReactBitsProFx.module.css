@@ -1,0 +1,827 @@
+/* ==========================================================================
+   REACT BITS PRO — INTERACTIVE COMPONENT & MOTION SUITE
+   Inspired by pro.reactbits.dev categories:
+   1. Backgrounds: DottedWavesCanvas, GlassCoinsCanvas, SilkAuroraCanvas
+   2. Text: LetterSwap3D, CipherRevealText, LuminousWaveText
+   3. Images & Galleries: LoupeImage, ConcaveShowcaseRail
+   4. Interface: ChromaFrameCard, ArcMenuSelector, ChefSignatureStroke
+   5. 3D & Tactile: ElasticSticker, TactileKeycaps, ReceiptPrinterCard
+   6. Cursors: RibbonCursorTrail (Desktop fine-pointer only, pointer-events: none)
+   ========================================================================== */
+
+/* ---------- 1. SAFE CONTAINED BACKGROUND CANVASES (NEVER BLOCKS UI) ---------- */
+.bgCanvasWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.bgCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* ---------- 2. 3D LETTER SWAP (Crisp Word-Hover 3D Flip, Zero Mid-Text Fade) ---------- */
+.letterSwapRoot {
+  display: inline;
+}
+
+.letterSwapWord {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.letterSwapGlyph {
+  position: relative;
+  display: inline-block;
+}
+
+.letterSwapFront {
+  display: inline-block;
+  -webkit-text-fill-color: currentColor;
+  transform: perspective(440px) rotateX(0deg) translateY(0);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 0.24s ease;
+  transition-delay: var(--char-delay, 0ms);
+}
+
+.letterSwapBack {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-block;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--swap-accent, currentColor);
+  -webkit-text-fill-color: var(--swap-accent, currentColor);
+  transform: perspective(440px) rotateX(-82deg) translateY(55%);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1),
+    opacity 0.24s ease;
+  transition-delay: var(--char-delay, 0ms);
+}
+
+.letterSwapIntro .letterSwapWord {
+  animation: rb3dIntroFlip 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--word-intro-delay, 0ms);
+}
+
+.letterSwapInteractive .letterSwapWord:hover .letterSwapFront {
+  opacity: 0;
+  transform: perspective(440px) rotateX(82deg) translateY(-55%);
+}
+
+.letterSwapInteractive .letterSwapWord:hover .letterSwapBack {
+  opacity: 1;
+  transform: perspective(440px) rotateX(0deg) translateY(0);
+}
+
+@keyframes rb3dIntroFlip {
+  0% {
+    opacity: 1;
+    transform: translateY(0.08em);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 3. CIPHER REVEAL TEXT ---------- */
+.cipherRoot {
+  display: inline;
+  font-variant-ligatures: none;
+}
+
+.cipherScrambling {
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 4. LUMINOUS WAVE TEXT ---------- */
+.luminousRoot {
+  display: inline;
+}
+
+.luminousWord {
+  display: inline-block;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  transform: none;
+  animation: rbLuminousWordRise 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--word-delay, 0ms);
+}
+
+@keyframes rbLuminousWordRise {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.luminousSheen {
+  background-image: linear-gradient(
+    112deg,
+    currentColor 30%,
+    var(--luminous-shine, #fde68a) 50%,
+    currentColor 70%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: rbLuminousSweep 5.4s ease-in-out infinite;
+}
+
+@keyframes rbLuminousSweep {
+  0%,
+  35% {
+    background-position: 140% 50%;
+  }
+  85%,
+  100% {
+    background-position: -60% 50%;
+  }
+}
+
+/* ---------- 5. CHROMA FRAME CARD (Chroma Card + Frame Border + Depth) ---------- */
+.chromaCard {
+  --rb-mx: 50%;
+  --rb-my: 50%;
+  --rb-rx: 0deg;
+  --rb-ry: 0deg;
+  --rb-spot-opacity: 0;
+  position: relative;
+  border-radius: var(--rb-radius, 16px);
+  transform: perspective(1000px) rotateX(var(--rb-rx)) rotateY(var(--rb-ry));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.chromaGlowLayer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--rb-spot-opacity);
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    320px circle at var(--rb-mx) var(--rb-my),
+    var(--rb-glow-a, rgba(245, 158, 11, 0.22)),
+    var(--rb-glow-b, rgba(236, 72, 153, 0.08)) 48%,
+    transparent 76%
+  );
+}
+
+.chromaBorderRing {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--rb-spot-opacity);
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    240px circle at var(--rb-mx) var(--rb-my),
+    var(--rb-border-a, #fbbf24),
+    var(--rb-border-b, #ec4899) 55%,
+    transparent 82%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.reticleCorner {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-color: var(--rb-border-a, currentColor);
+  border-style: solid;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.chromaCard:hover .reticleCorner {
+  opacity: 1;
+}
+
+.reticleTL {
+  top: 6px;
+  left: 6px;
+  border-width: 2px 0 0 2px;
+}
+.reticleTR {
+  top: 6px;
+  right: 6px;
+  border-width: 2px 2px 0 0;
+}
+.reticleBL {
+  bottom: 6px;
+  left: 6px;
+  border-width: 0 0 2px 2px;
+}
+.reticleBR {
+  bottom: 6px;
+  right: 6px;
+  border-width: 0 2px 2px 0;
+}
+
+/* ---------- 6. LOUPE IMAGE (Optical Magnifying Lens) ---------- */
+.loupeContainer {
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.loupeBaseImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loupeContainer:hover .loupeBaseImg {
+  transform: scale(1.03);
+}
+
+.loupeLens {
+  position: absolute;
+  width: var(--loupe-size, 138px);
+  height: var(--loupe-size, 138px);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  transform: translate(-50%, -50%) scale(var(--loupe-scale, 0));
+  opacity: var(--loupe-opacity, 0);
+  background-repeat: no-repeat;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.38),
+    inset 0 0 18px rgba(255, 255, 255, 0.36);
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+
+.loupeBadge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  pointer-events: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(15, 18, 24, 0.72);
+  color: #f8fafc;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- 7. CONCAVE SHOWCASE RAIL (Curved 3D Gallery Wall) ---------- */
+.concaveSection {
+  position: relative;
+  width: 100%;
+  padding: 18px 0 26px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.concaveHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.concaveCounter {
+  font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.82;
+}
+
+.concaveControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.concaveNavBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.82;
+  transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease;
+}
+
+.concaveNavBtn:hover {
+  opacity: 1;
+  transform: scale(1.06);
+  background: rgba(128, 128, 128, 0.14);
+}
+
+.concaveStage {
+  position: relative;
+  height: 290px;
+  perspective: 1150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+}
+
+.concavePanel {
+  position: absolute;
+  width: min(330px, 74vw);
+  height: 236px;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.48s ease,
+    filter 0.48s ease;
+  -webkit-box-reflect: below 6px
+    linear-gradient(transparent 72%, rgba(255, 255, 255, 0.16));
+}
+
+.concavePanel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.concaveCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 16px 13px;
+  background: linear-gradient(to top, rgba(8, 10, 15, 0.88), rgba(8, 10, 15, 0.35) 65%, transparent);
+  color: #f8fafc;
+}
+
+.concaveCaptionTitle {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.concaveCaptionSub {
+  font-size: 12px;
+  opacity: 0.84;
+  margin: 3px 0 0;
+}
+
+/* ---------- 8. ARC MENU SELECTOR (React Bits Pro Arc List) ---------- */
+.arcSelectorGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: rgba(128, 128, 128, 0.05);
+}
+
+.arcListCol {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.arcItemBtn {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  padding: 11px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transform: translateX(var(--arc-indent, 0px)) scale(var(--arc-scale, 1));
+  opacity: var(--arc-opacity, 1);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease,
+    background 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.arcItemBtn:hover {
+  opacity: 1;
+  background: rgba(128, 128, 128, 0.09);
+}
+
+.arcItemActive {
+  border-color: var(--arc-accent, #a8442a);
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.arcProgressFill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 100%;
+  background: var(--arc-accent, #a8442a);
+  transform-origin: left center;
+  animation: rbArcTimer var(--arc-interval, 4200ms) linear forwards;
+}
+
+@keyframes rbArcTimer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.arcItemTitle {
+  font-weight: 700;
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+
+.arcItemMeta {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+.arcItemPrice {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--arc-accent, currentColor);
+  white-space: nowrap;
+}
+
+.arcPreviewCard {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 11;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.arcPreviewCard img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: rbArcImageIn 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rbArcImageIn {
+  from {
+    opacity: 0.35;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.arcPreviewOverlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 32px 18px 16px;
+  background: linear-gradient(to top, rgba(10, 12, 18, 0.9), rgba(10, 12, 18, 0.38) 68%, transparent);
+  color: #ffffff;
+}
+
+/* ---------- 9. ELASTIC STICKER (Peel & Bounce Tactile Badge) ---------- */
+.elasticSticker {
+  --st-x: 0px;
+  --st-y: 0px;
+  --st-rot: -2.5deg;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  user-select: none;
+  transform: translate3d(var(--st-x), var(--st-y), 0) rotate(var(--st-rot));
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  transition: transform 0.34s cubic-bezier(0.22, 1.5, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.elasticSticker::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 2px;
+  width: 14px;
+  height: 8px;
+  border-radius: 0 999px 0 8px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.08));
+  pointer-events: none;
+  transition: width 0.22s ease, height 0.22s ease;
+}
+
+.elasticSticker:hover::after {
+  width: 20px;
+  height: 11px;
+}
+
+.elasticStickerPopped {
+  animation: rbStickerPop 0.42s cubic-bezier(0.2, 1.6, 0.36, 1);
+}
+
+@keyframes rbStickerPop {
+  0% {
+    transform: scale(1) rotate(var(--st-rot));
+  }
+  45% {
+    transform: scale(1.14) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(var(--st-rot));
+  }
+}
+
+/* ---------- 10. TACTILE KEYCAPS (Sculpted 3D Mechanical Keys) ---------- */
+.keycapPlate {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  max-width: 100%;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 13px;
+  background: rgba(128, 128, 128, 0.12);
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.16);
+  box-sizing: border-box;
+}
+
+.keycapPlate::-webkit-scrollbar {
+  display: none;
+}
+
+.keycapPlateDark {
+  background: rgba(15, 20, 30, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.keycapBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  gap: 5px;
+  padding: 5px 10px;
+  min-height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(180deg, #ffffff 0%, #e7e2d8 100%);
+  color: #1e1b18;
+  font-family: 'JetBrains Mono', 'Inter', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translateY(0);
+  box-shadow:
+    0 4px 0 #b8afa0,
+    0 6px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.09s ease, box-shadow 0.09s ease, background 0.15s ease;
+}
+
+.keycapPlateDark .keycapBtn {
+  background: linear-gradient(180deg, #2b3242 0%, #1b202c 100%);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 4px 0 #0b0e15,
+    0 6px 12px rgba(0, 0, 0, 0.38);
+}
+
+.keycapBtn:hover {
+  transform: translateY(-1px);
+}
+
+.keycapBtn:active,
+.keycapPressed {
+  transform: translateY(3.5px) !important;
+  box-shadow:
+    0 0.5px 0 #8c8273,
+    0 2px 4px rgba(0, 0, 0, 0.16) !important;
+}
+
+.keycapPlateDark .keycapBtn:active,
+.keycapPlateDark .keycapPressed {
+  box-shadow:
+    0 0.5px 0 #0b0e15,
+    0 2px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+.keycapActiveAccent {
+  background: linear-gradient(180deg, var(--kc-accent, #f59e0b) 0%, var(--kc-accent-dark, #d97706) 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+}
+
+.keycapLegendBadge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+/* ---------- 11. RECEIPT PRINTER CARD (Tactile Serrated Thermal Slip) ---------- */
+.receiptSlotWrap {
+  position: relative;
+  padding-top: 10px;
+}
+
+.receiptPrinterSlot {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #1b1412, #3c2b25);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+  margin: 0 -4px -5px;
+  position: relative;
+  z-index: 2;
+}
+
+.receiptPaper {
+  position: relative;
+  z-index: 1;
+  animation: rbReceiptFeed 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+}
+
+.receiptSerratedBottom {
+  height: 10px;
+  width: 100%;
+  background:
+    linear-gradient(135deg, var(--receipt-bg, #fbf8f1) 50%, transparent 50%),
+    linear-gradient(225deg, var(--receipt-bg, #fbf8f1) 50%, transparent 50%);
+  background-position: 0 0;
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+}
+
+@keyframes rbReceiptFeed {
+  0% {
+    opacity: 0.4;
+    transform: translateY(-18px) scaleY(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* ---------- 12. CHEF CALLIGRAPHY SIGNATURE DRAW ---------- */
+.signatureWrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.signatureSvg {
+  width: 210px;
+  height: 54px;
+  overflow: visible;
+}
+
+.signaturePath {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  transition: stroke-dashoffset 1.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.signatureDrawn .signaturePath {
+  stroke-dashoffset: 0;
+}
+
+/* ---------- 13. DESKTOP CURSOR RIBBON TRAIL (NEVER BLOCKS CLICKS) ---------- */
+.cursorTrailCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none !important;
+  z-index: 9985;
+}
+
+/* ---------- RESPONSIVE MOBILE SAFETY (0px HORIZONTAL OVERFLOW) ---------- */
+@media (max-width: 820px) {
+  .arcSelectorGrid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+  .arcItemBtn {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .concaveStage {
+    height: 246px;
+  }
+  .concavePanel {
+    height: 204px;
+    -webkit-box-reflect: unset;
+  }
+  .keycapPlate {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: calc(100vw - 36px);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 5px 7px;
+  }
+  .keycapPlate::-webkit-scrollbar {
+    display: none;
+  }
+  .keycapBtn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 31px;
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursorTrailCanvas,
+  .loupeLens {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterSwapGlyph,
+  .luminousWord,
+  .luminousSheen,
+  .chromaCard,
+  .concavePanel,
+  .elasticSticker,
+  .receiptPaper,
+  .signaturePath {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .cursorTrailCanvas {
+    display: none !important;
+  }
+}

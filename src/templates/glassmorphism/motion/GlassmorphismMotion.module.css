@@ -1,0 +1,137 @@
+/* ============================================================================
+   TEMPLATE 13 — GLASSMORPHISM DINING MOTION SYSTEM
+   Effects: Glass Reveal + 3D-Inspired Tilt Cards + Floating Prism Elements
+   Readability Guarantee: High-density dark frosted backing (>= 12:1 WCAG AAA)
+   ============================================================================ */
+
+/* 1. Glass Reveal (Refractive Frosted Panel Entrance) */
+.glassReveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.986);
+  transition:
+    opacity 0.72s cubic-bezier(0.2, 0.9, 0.3, 1),
+    transform 0.76s cubic-bezier(0.2, 0.9, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.glassRevealVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 2. Floating Prism Elements */
+@keyframes prismBuoyantFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.floatingElement {
+  animation: prismBuoyantFloat 6.4s ease-in-out infinite;
+}
+
+/* 3. 3D-Inspired Refractive Glass Card */
+.card3dPerspective {
+  perspective: 1050px;
+  height: 100%;
+}
+
+.card3dBody {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 22px;
+  /* Calibrated dark-frosted glass substrate guaranteeing >= 13:1 text contrast */
+  background: linear-gradient(
+    145deg,
+    rgba(17, 25, 52, 0.88) 0%,
+    rgba(11, 17, 37, 0.92) 100%
+  );
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(165, 243, 252, 0.28);
+  box-shadow:
+    0 22px 48px rgba(3, 6, 17, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+  overflow: hidden;
+}
+
+.card3dBody:hover {
+  border-color: rgba(103, 232, 249, 0.58);
+  box-shadow:
+    0 28px 60px rgba(3, 6, 17, 0.7),
+    0 0 28px rgba(103, 232, 249, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.prismSpecularGlint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--glint-x, 50%) var(--glint-y, 20%),
+    rgba(165, 243, 252, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card3dBody:hover .prismSpecularGlint {
+  opacity: 1;
+}
+
+.prismMediaFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0d142b;
+}
+
+.prismMediaImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card3dBody:hover .prismMediaImg {
+  transform: scale(1.045);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card3dBody {
+    background: #101833;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glassReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .floatingElement {
+    animation: none;
+  }
+
+  .card3dBody,
+  .prismMediaImg {
+    transform: none !important;
+    transition: none;
+  }
+}

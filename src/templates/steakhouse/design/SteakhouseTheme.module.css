@@ -1,0 +1,541 @@
+/* ============================================================================
+   TEMPLATE 11 — PREMIUM STEAKHOUSE DESIGN SYSTEM
+   Brand: IRON & EMBER — DRY-AGED STEAKHOUSE & WINE VAULT
+   Palette: Obsidian Black (#0A0809 / #130F11 / #1B1417) +
+            Wine Red Burgundy (#7A1828 / #9E2236 / #C8384E) +
+            Bone Ivory (#F6F1EC / #C8BCB4)
+   Typography: Oswald (Architectural Condensed Display) + Karla + IBM Plex Mono
+   ============================================================================ */
+
+.steakhouseRoot {
+  --stk-obsidian: #0a0809;
+  --stk-cellar: #120e10;
+  --stk-surface: #1a1316;
+  --stk-surface-elevated: #23191d;
+  --stk-wine-deep: #5e111e;
+  --stk-wine-primary: #8c1d2f;
+  --stk-wine-ruby: #b82940;
+  --stk-wine-glow: #df4b62;
+  --stk-ivory: #f6f1ec;
+  --stk-parchment: #dfd5cc;
+  --stk-muted: #b5a79e;
+  --stk-border: rgba(184, 41, 64, 0.24);
+  --stk-border-strong: rgba(200, 56, 78, 0.46);
+
+  --stk-display: 'Oswald', 'Impact', sans-serif;
+  --stk-sans: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+  --stk-mono: 'IBM Plex Mono', monospace;
+
+  min-height: 100vh;
+  background-color: var(--stk-obsidian);
+  background-image:
+    radial-gradient(circle at 16% 6%, rgba(140, 29, 47, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(94, 17, 30, 0.18) 0%, transparent 48%);
+  color: var(--stk-ivory);
+  font-family: var(--stk-sans);
+  line-height: 1.65;
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Sommelier Vintage Top Bar */
+.sommelierTopBar {
+  background: linear-gradient(90deg, #3b0a13 0%, #6d1524 50%, #3b0a13 100%);
+  border-bottom: 1px solid var(--stk-border-strong);
+  color: #f9ecef;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Architectural Wine-Vault Sticky Header */
+.vaultHeader {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: rgba(10, 8, 9, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--stk-border);
+}
+
+.vaultHeaderInner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 13px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.crestBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--stk-ivory);
+}
+
+.wineCrestBadge {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #8c1d2f 0%, #4e0e18 100%);
+  border: 1px solid var(--stk-border-strong);
+  color: var(--stk-ivory);
+  font-family: var(--stk-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandName {
+  display: block;
+  font-family: var(--stk-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+
+.brandTagline {
+  display: block;
+  font-family: var(--stk-mono);
+  font-size: 10.5px;
+  color: var(--stk-wine-glow);
+  letter-spacing: 0.08em;
+}
+
+.vaultNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vaultNavLink {
+  padding: 7px 13px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-family: var(--stk-display);
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stk-parchment);
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.vaultNavLink:hover {
+  color: #ffffff;
+  border-color: var(--stk-border);
+  background: rgba(140, 29, 47, 0.18);
+}
+
+.vaultNavLinkActive {
+  background: var(--stk-wine-primary);
+  border-color: var(--stk-wine-ruby);
+  color: #ffffff !important;
+}
+
+.vaultActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobileVaultToggle {
+  display: none !important;
+}
+
+/* Chamfered Wine-Cellar Buttons */
+.steakBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 4px;
+  border: 1px solid var(--stk-border-strong);
+  background: var(--stk-surface);
+  color: var(--stk-ivory);
+  font-family: var(--stk-display);
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.24s ease,
+    transform 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.steakBtn:hover {
+  background: var(--stk-surface-elevated);
+  transform: translateY(-1px);
+}
+
+.steakBtnWine {
+  background: linear-gradient(135deg, #9e2236 0%, #6e1322 100%);
+  border-color: #c8384e;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(140, 29, 47, 0.36);
+}
+
+.steakBtnWine:hover {
+  background: linear-gradient(135deg, #b5283f 0%, #801728 100%);
+}
+
+/* Sections */
+.mainCellar {
+  min-height: 70vh;
+}
+
+.sectionObsidian {
+  padding: 74px 0;
+  border-bottom: 1px solid var(--stk-border);
+}
+
+.sectionWineCellar {
+  padding: 74px 0;
+  background: var(--stk-cellar);
+  border-bottom: 1px solid var(--stk-border);
+}
+
+/* Typography */
+.wineEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-left: 3px solid var(--stk-wine-ruby);
+  background: rgba(140, 29, 47, 0.2);
+  color: #f3bcc6;
+  font-family: var(--stk-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cellarHeading {
+  font-family: var(--stk-display);
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.16;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--stk-ivory);
+  margin: 0 0 14px;
+}
+
+.cellarLead {
+  font-size: 16px;
+  color: var(--stk-muted);
+  max-width: 680px;
+  margin: 0;
+  line-height: 1.72;
+}
+
+/* Widescreen Cinematic Split-Parallax Hero */
+.cinematicHero {
+  padding: 52px 0 76px;
+  border-bottom: 1px solid var(--stk-border-strong);
+}
+
+.heroSplitGrid {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.heroDisplayTitle {
+  font-family: var(--stk-display);
+  font-size: clamp(36px, 4.8vw, 58px);
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  color: var(--stk-ivory);
+}
+
+.vaultTelemetryRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.vaultStatBox {
+  background: var(--stk-surface);
+  border: 1px solid var(--stk-border);
+  border-radius: 4px;
+  padding: 13px 14px;
+}
+
+/* Interactive 5-Doneness & Sommelier Wine Pairing Gauge */
+.donenessSelectorTrack {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.donenessStepBtn {
+  padding: 12px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--stk-border);
+  background: var(--stk-surface);
+  color: var(--stk-parchment);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.24s ease;
+}
+
+.donenessStepBtnActive {
+  background: rgba(140, 29, 47, 0.34);
+  border-color: var(--stk-wine-glow);
+  box-shadow: 0 10px 24px rgba(140, 29, 47, 0.28);
+}
+
+.donenessInspectorCard {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  background: var(--stk-surface);
+  border: 1px solid var(--stk-border-strong);
+  border-radius: 6px;
+  padding: 26px;
+}
+
+/* Easy-to-Use Scannable Butcher & Cellar Menu */
+.butcherToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 26px 0;
+  padding: 14px 18px;
+  background: var(--stk-surface);
+  border: 1px solid var(--stk-border);
+  border-radius: 6px;
+}
+
+.categoryTabRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catTabBtn {
+  padding: 8px 15px;
+  border-radius: 4px;
+  border: 1px solid var(--stk-border);
+  background: transparent;
+  color: var(--stk-parchment);
+  font-family: var(--stk-display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.catTabBtnActive {
+  background: var(--stk-wine-primary);
+  border-color: var(--stk-wine-glow);
+  color: #ffffff;
+}
+
+.butcherGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cellarCard {
+  background: var(--stk-surface);
+  border: 1px solid var(--stk-border);
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    border-color 0.28s ease,
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.cellarCard:hover {
+  border-color: var(--stk-wine-glow);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.cutSpecRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cutSpecChip {
+  font-family: var(--stk-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: rgba(140, 29, 47, 0.26);
+  border: 1px solid rgba(200, 56, 78, 0.32);
+  color: #f5cbd3;
+}
+
+.priceWine {
+  font-family: var(--stk-display);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #f6f1ec;
+}
+
+/* Grids & Forms */
+.twoColCellar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.threeColCellar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.fieldTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fieldLabel {
+  display: block;
+  font-family: var(--stk-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--stk-parchment);
+  margin-bottom: 6px;
+}
+
+.cellarInput,
+.cellarSelect,
+.cellarTextarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 4px;
+  border: 1px solid var(--stk-border-strong);
+  background: #100c0e;
+  color: var(--stk-ivory);
+  font-family: var(--stk-sans);
+  font-size: 16px;
+  padding: 11px 14px;
+  outline: none;
+}
+
+.cellarTextarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.cellarInput:focus,
+.cellarSelect:focus,
+.cellarTextarea:focus {
+  border-color: var(--stk-wine-glow);
+  box-shadow: 0 0 0 3px rgba(184, 41, 64, 0.24);
+}
+
+/* Slide-Over Butcher & Cellar Tray Drawer */
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cellarDrawer {
+  width: min(430px, 92vw);
+  height: 100%;
+  background: var(--stk-cellar);
+  border-left: 1px solid var(--stk-border-strong);
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+/* Wine Vault Footer */
+.cellarFooter {
+  background: #070506;
+  border-top: 2px solid var(--stk-wine-deep);
+  color: var(--stk-muted);
+  padding: 58px 0 38px;
+}
+
+.footerCols {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 1024px) {
+  .vaultNav {
+    display: none;
+  }
+
+  .mobileVaultToggle {
+    display: inline-flex !important;
+  }
+
+  .heroSplitGrid,
+  .donenessInspectorCard,
+  .butcherGrid,
+  .twoColCellar,
+  .threeColCellar,
+  .footerCols {
+    grid-template-columns: 1fr;
+  }
+
+  .donenessSelectorTrack {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .vaultTelemetryRow,
+  .donenessSelectorTrack,
+  .fieldTwoCol {
+    grid-template-columns: 1fr;
+  }
+}

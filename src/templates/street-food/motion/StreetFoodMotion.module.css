@@ -1,0 +1,180 @@
+/* ============================================================================
+   TEMPLATE 04: STREET FOOD URBAN — BESPOKE MOTION SYSTEM
+   Effects:
+   1. Glitch Text (UrbanGlitchText — RGB/CMYK Street-Sign Chromatic Slice Jitter)
+   2. Magnetic Hover (UrbanMagneticHover — React Bits Spring Physics Magnet)
+   3. Dynamic Motion (UrbanDynamicPop & UrbanKineticMarquee — Snappy Zine Energy)
+   ============================================================================ */
+
+/* 1. Glitch Text — High-contrast readable poster display with chromatic bursts */
+@keyframes streetGlitchSliceTop {
+  0%,
+  76%,
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 0, 0);
+  }
+  78% {
+    clip-path: inset(8% 0 64% 0);
+    transform: translate3d(-4px, -1px, 0);
+  }
+  82% {
+    clip-path: inset(42% 0 30% 0);
+    transform: translate3d(4px, 1px, 0);
+  }
+  86% {
+    clip-path: inset(16% 0 58% 0);
+    transform: translate3d(-3px, 0, 0);
+  }
+}
+
+@keyframes streetGlitchSliceBottom {
+  0%,
+  76%,
+  100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+  79% {
+    clip-path: inset(60% 0 10% 0);
+    transform: translate3d(4px, 1px, 0);
+  }
+  83% {
+    clip-path: inset(25% 0 48% 0);
+    transform: translate3d(-4px, -1px, 0);
+  }
+  87% {
+    clip-path: inset(70% 0 6% 0);
+    transform: translate3d(2px, 0, 0);
+  }
+}
+
+.glitchTextRoot {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.glitchMainText {
+  position: relative;
+  z-index: 2;
+}
+
+.glitchLayerCyan,
+.glitchLayerRed {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.glitchLayerCyan {
+  color: #00e5ff;
+  text-shadow: -2px 0 #00e5ff;
+  animation: streetGlitchSliceTop 4.2s steps(2, end) infinite;
+}
+
+.glitchLayerRed {
+  color: #ff3b1d;
+  text-shadow: 2px 0 #ff3b1d;
+  animation: streetGlitchSliceBottom 4.2s steps(2, end) infinite;
+}
+
+.glitchTextRoot:hover .glitchLayerCyan {
+  animation-duration: 0.9s;
+}
+
+.glitchTextRoot:hover .glitchLayerRed {
+  animation-duration: 0.9s;
+}
+
+/* 2. Magnetic Hover Wrapper */
+.magnetInline {
+  display: inline-flex;
+}
+
+.magnetFull {
+  display: block;
+  width: 100%;
+}
+
+/* 3. Dynamic Motion — Snappy Spring Overshoot Pop & Caution Marquee */
+.dynamicPop {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.95) rotate(var(--st-tilt-init, -1.2deg));
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.34, 1.48, 0.64, 1);
+  transition-delay: var(--st-delay, 0ms);
+}
+
+.dynamicPopVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(var(--st-tilt-rest, 0deg));
+}
+
+@keyframes streetMarqueeSlide {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marqueeViewport {
+  overflow: hidden;
+  background: #111111;
+  color: #ffd600;
+  border-top: 3px solid #111111;
+  border-bottom: 3px solid #111111;
+  padding: 9px 0;
+  white-space: nowrap;
+}
+
+.marqueeViewportLime {
+  background: #b8ff01;
+  color: #111111;
+}
+
+.marqueeTrack {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  animation: streetMarqueeSlide var(--st-marquee-dur, 24s) linear infinite;
+}
+
+.marqueeViewport:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+.marqueeChunk {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  font-family: 'JetBrains Mono', 'Space Grotesk', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitchLayerCyan,
+  .glitchLayerRed {
+    display: none;
+    animation: none;
+  }
+
+  .dynamicPop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marqueeTrack {
+    animation: none;
+  }
+}

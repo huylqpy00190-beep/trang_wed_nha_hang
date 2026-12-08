@@ -1,0 +1,103 @@
+/* ============================================================================
+   TEMPLATE 06: SEAFOOD OCEAN — BESPOKE MOTION SYSTEM
+   Effects:
+   1. Wave-inspired Background (OceanWaveBackdrop — Multi-layer undulating SVG waves)
+   2. Fluid Transitions (OceanFluidReveal — Liquid tide-swell curve transitions)
+   3. Floating Elements (OceanFloatingElement — Buoyant harbor telemetry & sea bubbles)
+   ============================================================================ */
+
+/* 1. Wave-inspired Animated SVG Background */
+@keyframes oceanTideDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-3.5%, 2px, 0);
+  }
+}
+
+@keyframes oceanTideDriftFast {
+  0%,
+  100% {
+    transform: translate3d(-2%, 0, 0);
+  }
+  50% {
+    transform: translate3d(2.5%, -3px, 0);
+  }
+}
+
+.waveContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.waveContainerFlip {
+  transform: rotate(180deg);
+}
+
+.waveSvgLayerBack {
+  width: 108%;
+  height: 68px;
+  display: block;
+  animation: oceanTideDriftSlow 9s ease-in-out infinite;
+}
+
+.waveSvgLayerFront {
+  position: absolute;
+  left: -4%;
+  bottom: 0;
+  width: 108%;
+  height: 54px;
+  display: block;
+  animation: oceanTideDriftFast 6.5s ease-in-out infinite;
+}
+
+/* 2. Fluid Transitions — Liquid Tide Swell Reveal & Raw-to-Cooked Crossfade */
+.fluidReveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 860ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 920ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--sf-delay, 0ms);
+}
+
+.fluidRevealVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 3. Floating Elements — Buoyant Ocean Drift */
+@keyframes oceanBuoyFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--sf-float-amp, -9px), 0);
+  }
+}
+
+.floatingBuoy {
+  animation: oceanBuoyFloat var(--sf-float-dur, 5.4s) ease-in-out infinite;
+  animation-delay: var(--sf-float-delay, 0s);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waveSvgLayerBack,
+  .waveSvgLayerFront,
+  .floatingBuoy {
+    animation: none !important;
+  }
+
+  .fluidReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

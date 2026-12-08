@@ -1,0 +1,105 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  font-family: 'Inter', 'Be Vietnam Pro', system-ui, sans-serif;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.dark {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.light {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.cream {
+  background: #efe6d5;
+  border: 1px solid rgba(94, 25, 36, 0.2);
+}
+
+.langBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+  white-space: nowrap;
+}
+
+.dark .langBtn,
+.light .langBtn {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.dark .langBtn:hover,
+.light .langBtn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cream .langBtn {
+  color: #5a4638;
+}
+
+.cream .langBtn:hover {
+  color: #2b1810;
+  background: rgba(94, 25, 36, 0.08);
+}
+
+.dark .active {
+  background: #f59e0b !important;
+  color: #11131a !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+}
+
+.light .active {
+  background: #fdf8ee !important;
+  color: #5e1924 !important;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.cream .active {
+  background: #5e1924 !important;
+  color: #fdf8ee !important;
+}
+
+.flag {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.compact {
+  padding: 2px;
+  gap: 1px;
+}
+
+.compact .langBtn {
+  padding: 3px 6px;
+  font-size: 10.5px;
+  gap: 3px;
+}
+
+.compact .flag {
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .hideFlagMobile .flag {
+    display: none;
+  }
+}

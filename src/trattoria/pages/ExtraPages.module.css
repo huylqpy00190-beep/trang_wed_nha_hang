@@ -1,0 +1,548 @@
+/* Shared dedicated layouts for About, Promotion, Contact, and Account pages */
+.aboutIntroGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.tallArchPhoto img {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  border-radius: 220px 220px 18px 18px;
+  border: 4px solid var(--c-surface);
+}
+
+.timelineList {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 2px solid var(--c-primary);
+  padding-left: 20px;
+}
+
+.timelineList strong {
+  font-family: var(--f-heading);
+  color: var(--c-primary);
+  display: block;
+}
+
+.timelineList p {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: var(--c-muted);
+}
+
+.pillarsRow {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pillarsRow > div {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.pillarsRow h3 {
+  font-family: var(--f-heading);
+  font-size: 19px;
+  margin: 10px 0 8px;
+}
+
+.pillarsRow p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--c-muted);
+}
+
+.spaceGalleryGrid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.spaceTile {
+  position: relative;
+  padding: 0;
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #000;
+}
+
+.spaceTile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.spaceTile:hover img {
+  transform: scale(1.06);
+  opacity: 0.88;
+}
+
+.spaceTile span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(43, 30, 26, 0.84);
+  color: #f7f1e5;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  text-align: left;
+}
+
+.teamGrid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.teamCard {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 140px 140px 18px 18px;
+  padding: 16px 20px 24px;
+}
+
+.teamCard img {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  border-radius: 130px 130px 10px 10px;
+  margin-bottom: 14px;
+}
+
+.teamCard h3 {
+  font-family: var(--f-heading);
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.teamCard strong {
+  display: block;
+  font-size: 13px;
+  color: var(--c-primary);
+  margin-bottom: 8px;
+}
+
+.teamCard p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--c-muted);
+}
+
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(25, 18, 15, 0.82);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: modalFadeIn 0.24s ease;
+}
+
+.lightboxModal {
+  max-width: 780px;
+  width: 100%;
+  background: var(--c-card);
+  padding: 18px;
+  border-radius: 20px;
+  animation: modalSpringPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSpringPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.lightboxModal img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* Promotion Page */
+.featuredPromoHero {
+  background: var(--c-accent);
+  color: #f7f1e5;
+  border-radius: 28px;
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.featuredPromoHero img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.voucherGrid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.couponCard {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.couponCard:hover {
+  transform: translateY(-4px);
+  border-color: #c89d83;
+  box-shadow: 0 14px 28px rgba(43, 30, 26, 0.09);
+}
+
+.couponStub {
+  background: var(--c-surface);
+  border-right: 2px dashed #c8b69e;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  color: var(--c-primary);
+}
+
+.couponStub strong {
+  font-family: var(--f-heading);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+}
+
+.couponStub span {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.couponMain {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.couponMain h3 {
+  font-family: var(--f-heading);
+  font-size: 18px;
+  margin: 6px 0;
+}
+
+.couponMain p {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  color: var(--c-muted);
+}
+
+.couponActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Contact Page */
+.contactCardsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.infoCard {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.infoCard h3 {
+  font-family: var(--f-heading);
+  font-size: 18.5px;
+  margin: 10px 0 8px;
+}
+
+.infoCard p {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.infoCard small {
+  color: var(--c-muted);
+}
+
+.contactMainGrid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.mapFrame {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.illustratedMapCanvas {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(145deg, #efe7d6 0%, #e4d8c3 100%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.illustratedMapSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mapCaption {
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.mapCaption a {
+  color: var(--c-primary);
+  font-weight: 600;
+}
+
+.hoursBox {
+  margin-top: 22px;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.hoursTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+
+.hoursTable td {
+  padding: 10px 0;
+  border-bottom: 1px solid #e7dcc9;
+}
+
+.hoursTable td:first-child {
+  font-weight: 600;
+}
+
+.contactFormCard {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  padding: 32px;
+}
+
+/* Account Page */
+.authBox {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  padding: 32px;
+}
+
+.authTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.authTabs button {
+  background: transparent;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  padding: 12px;
+  font-family: var(--f-heading);
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--c-muted);
+}
+
+.authTabActive {
+  color: var(--c-primary) !important;
+  border-bottom-color: var(--c-primary) !important;
+  font-weight: 600;
+}
+
+.accountDashboard {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.accountNav {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.memberBadgeCard {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--c-surface);
+  margin-bottom: 8px;
+}
+
+.memberBadgeCard strong {
+  display: block;
+  font-family: var(--f-heading);
+  font-size: 17px;
+}
+
+.memberBadgeCard span {
+  font-size: 12.5px;
+  color: var(--c-primary);
+}
+
+.accTabBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--c-text);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accTabActive {
+  background: var(--c-primary);
+  color: #f7f1e5;
+  font-weight: 600;
+}
+
+.logoutBtn {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--c-border);
+  background: transparent;
+  color: var(--c-error);
+  cursor: pointer;
+}
+
+.accountContent {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  padding: 32px;
+  animation: modalFadeIn 0.24s ease;
+}
+
+.historyCard {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--c-border);
+  background: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .aboutIntroGrid,
+  .featuredPromoHero,
+  .voucherGrid,
+  .contactMainGrid,
+  .accountDashboard {
+    grid-template-columns: 1fr;
+  }
+  .pillarsRow,
+  .spaceGalleryGrid,
+  .teamGrid,
+  .contactCardsRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .pillarsRow,
+  .spaceGalleryGrid,
+  .teamGrid,
+  .contactCardsRow {
+    grid-template-columns: 1fr;
+  }
+  .couponCard {
+    grid-template-columns: 1fr;
+  }
+  .couponStub {
+    border-right: none;
+    border-bottom: 2px dashed #c8b69e;
+  }
+  .featuredPromoHero,
+  .contactFormCard,
+  .accountContent,
+  .authBox {
+    padding: 24px 18px;
+  }
+}

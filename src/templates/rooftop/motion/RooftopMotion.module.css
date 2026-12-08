@@ -1,0 +1,99 @@
+/* ============================================================================
+   TEMPLATE 14 — ROOFTOP EXPERIENCE MOTION SYSTEM
+   Effects: Scroll Storytelling + Mobile-Safe Jitter-Free Cinematic Parallax
+   Constraint: ZERO background-attachment: fixed & ZERO mobile scroll jank!
+   ============================================================================ */
+
+/* 1. Scroll Storytelling Chapter Reveal */
+.storyReveal {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.storyRevealVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 2. Panoramic Photography & Desktop-Only GPU Cinematic Parallax */
+.panoramicViewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  contain: paint;
+  border-radius: 18px;
+  background: #0b1730;
+  border: 1px solid rgba(251, 146, 60, 0.34);
+  box-shadow: 0 26px 58px rgba(4, 9, 22, 0.62);
+}
+
+.panoramicParallaxImg {
+  width: 100%;
+  height: 114%;
+  margin-top: -7%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.panoramicSunsetGradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 18, 38, 0.16) 0%,
+    rgba(234, 88, 12, 0.12) 48%,
+    rgba(8, 18, 38, 0.88) 100%
+  );
+}
+
+/* Proportional 16:10 Rooftop Tapas & Cocktail Card Frame */
+.rooftopPhotoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0d1b36;
+}
+
+.rooftopPhotoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rooftopPhotoFrame:hover .rooftopPhotoImg {
+  transform: scale(1.045);
+}
+
+/* CRITICAL MOBILE / TOUCH / REDUCED-MOTION PARALLAX LOCK:
+   Eliminates oversized layers, will-change memory overhead, and any scroll transform on phones! */
+@media (max-width: 900px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .panoramicParallaxImg {
+    height: 100%;
+    margin-top: 0;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .rooftopPhotoImg {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storyReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,531 @@
+/* ============================================================================
+   TEMPLATE 12 — KOREAN BBQ DESIGN SYSTEM
+   Brand: HWARO SEOUL (화로 서울)
+   Palette: Binchotan Charcoal Black (#111013 / #19171C / #221F26),
+            Ember Orange (#F97316 / #FB923C),
+            Gochujang Red (#DC2626 / #EF4444),
+            Warm Rice White (#FAF7F2 / #C4BCB5)
+   Typography: Plus Jakarta Sans + Prompt + IBM Plex Mono
+   ============================================================================ */
+
+.koreanRoot {
+  --kr-black: #111013;
+  --kr-stone: #18161b;
+  --kr-surface: #211e25;
+  --kr-surface-hover: #2a2630;
+  --kr-orange: #f97316;
+  --kr-orange-soft: #fb923c;
+  --kr-red: #dc2626;
+  --kr-red-bright: #ef4444;
+  --kr-ivory: #faf7f2;
+  --kr-sesame: #ded7cf;
+  --kr-muted: #bdb4ab;
+  --kr-border: rgba(249, 115, 22, 0.22);
+  --kr-border-strong: rgba(249, 115, 22, 0.44);
+
+  --kr-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --kr-body: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+  --kr-mono: 'IBM Plex Mono', monospace;
+
+  min-height: 100vh;
+  background-color: var(--kr-black);
+  background-image:
+    radial-gradient(circle at 85% 8%, rgba(249, 115, 22, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 12% 22%, rgba(220, 38, 38, 0.15) 0%, transparent 46%);
+  color: var(--kr-ivory);
+  font-family: var(--kr-body);
+  line-height: 1.65;
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Smokeless Binchotan Top Ember Strip */
+.emberTopStrip {
+  background: linear-gradient(90deg, #7f1d1d 0%, #c2410c 52%, #7f1d1d 100%);
+  color: #fff7ed;
+  font-size: 12px;
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Modern Seoul Hannam-dong Header */
+.seoulHeader {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: rgba(17, 16, 19, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--kr-border);
+}
+
+.seoulHeaderInner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.hwaroBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--kr-ivory);
+}
+
+.hangulSeal {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+}
+
+.brandTitle {
+  display: block;
+  font-family: var(--kr-heading);
+  font-size: 18.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+.brandSub {
+  display: block;
+  font-size: 11px;
+  color: var(--kr-orange-soft);
+  font-weight: 600;
+}
+
+.seoulNav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.seoulNavLink {
+  padding: 7px 13px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--kr-sesame);
+  transition: all 0.22s ease;
+}
+
+.seoulNavLink:hover {
+  background: rgba(249, 115, 22, 0.14);
+  color: #ffffff;
+}
+
+.seoulNavLinkActive {
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 100%);
+  color: #ffffff !important;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobileGrillToggle {
+  display: none !important;
+}
+
+/* Korean BBQ Ember Buttons */
+.hwaroBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid var(--kr-border-strong);
+  background: var(--kr-surface);
+  color: var(--kr-ivory);
+  font-family: var(--kr-heading);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.24s ease,
+    background 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.hwaroBtn:hover {
+  transform: translateY(-1.5px);
+  background: var(--kr-surface-hover);
+}
+
+.hwaroBtnFire {
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+  border: none;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(220, 38, 38, 0.32);
+}
+
+.hwaroBtnFire:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #fb923c 100%);
+}
+
+/* Sections */
+.mainPocha {
+  min-height: 70vh;
+}
+
+.sectionCharcoal {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--kr-border);
+}
+
+.sectionBasalt {
+  padding: 72px 0;
+  background: var(--kr-stone);
+  border-bottom: 1px solid var(--kr-border);
+}
+
+/* Typography */
+.emberEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, 0.16);
+  border: 1px solid rgba(249, 115, 22, 0.36);
+  color: #fdba74;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.seoulHeading {
+  font-family: var(--kr-heading);
+  font-size: clamp(28px, 3.5vw, 42px);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--kr-ivory);
+  margin: 0 0 14px;
+}
+
+.seoulLead {
+  font-size: 15.5px;
+  color: var(--kr-muted);
+  max-width: 680px;
+  margin: 0;
+  line-height: 1.72;
+}
+
+/* Seoul Charcoal Grill & Carousel Hero */
+.hwaroHero {
+  padding: 48px 0 74px;
+  border-bottom: 1px solid var(--kr-border-strong);
+}
+
+.heroCarouselGrid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 38px;
+  align-items: center;
+}
+
+.heroTitle {
+  font-family: var(--kr-heading);
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.13;
+  font-weight: 800;
+  margin: 0 0 18px;
+  color: var(--kr-ivory);
+}
+
+.heroEmberHighlight {
+  background: linear-gradient(90deg, #fb923c 0%, #ef4444 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 8-Banchan Complimentary Orbit Ribbon */
+.banchanOrbitBox {
+  margin-top: 26px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--kr-surface);
+  border: 1px solid var(--kr-border);
+}
+
+.banchanChipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.banchanChip {
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.16);
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  color: #fed7aa;
+}
+
+/* Party-Size BBQ Combo Matrix */
+.partyTabsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.partyTabBtn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--kr-border-strong);
+  background: var(--kr-surface);
+  color: var(--kr-sesame);
+  font-family: var(--kr-heading);
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.partyTabBtnActive {
+  background: linear-gradient(135deg, #dc2626 0%, #f97316 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(220, 38, 38, 0.28);
+}
+
+.partyMatrixPanel {
+  background: var(--kr-surface);
+  border: 1px solid var(--kr-border-strong);
+  border-radius: 18px;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Easy-to-Use Scannable Menu Bar & 3-Column Interactive Grid */
+.grillFilterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 26px 0 16px;
+  padding: 14px 18px;
+  background: var(--kr-surface);
+  border: 1px solid var(--kr-border);
+  border-radius: 16px;
+}
+
+.catPillsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catPillBtn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--kr-border);
+  background: transparent;
+  color: var(--kr-sesame);
+  font-family: var(--kr-heading);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.catPillBtnActive {
+  background: linear-gradient(90deg, #dc2626 0%, #f97316 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.flavorQuickBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.interactiveMenuGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.basaltCard {
+  background: var(--kr-surface);
+  border: 1px solid var(--kr-border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.priceEmber {
+  font-family: var(--kr-heading);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--kr-orange-soft);
+}
+
+/* Grids & Forms */
+.twoColSeoul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.threeColSeoul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.fieldTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--kr-sesame);
+  margin-bottom: 6px;
+}
+
+.seoulInput,
+.seoulSelect,
+.seoulTextarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid var(--kr-border-strong);
+  background: #141217;
+  color: var(--kr-ivory);
+  font-family: var(--kr-body);
+  font-size: 16px;
+  padding: 11px 14px;
+  outline: none;
+}
+
+.seoulTextarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.seoulInput:focus,
+.seoulSelect:focus,
+.seoulTextarea:focus {
+  border-color: var(--kr-orange);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+}
+
+/* Slide-Over Charcoal Grill Cart Drawer */
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.grillDrawer {
+  width: min(430px, 92vw);
+  height: 100%;
+  background: var(--kr-stone);
+  border-left: 1px solid var(--kr-border-strong);
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  overflow-y: auto;
+}
+
+.freeBanchanBanner {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.24) 0%, rgba(249, 115, 22, 0.24) 100%);
+  border: 1px solid var(--kr-border-strong);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: #ffedd5;
+}
+
+/* Hannam-dong Charcoal Footer */
+.seoulFooter {
+  background: #0b0a0d;
+  border-top: 2px solid rgba(249, 115, 22, 0.35);
+  color: var(--kr-muted);
+  padding: 58px 0 38px;
+}
+
+.footerCols {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 32px;
+}
+
+@media (max-width: 1024px) {
+  .seoulNav {
+    display: none;
+  }
+
+  .mobileGrillToggle {
+    display: inline-flex !important;
+  }
+
+  .heroCarouselGrid,
+  .partyMatrixPanel,
+  .interactiveMenuGrid,
+  .twoColSeoul,
+  .threeColSeoul,
+  .footerCols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .fieldTwoCol {
+    grid-template-columns: 1fr;
+  }
+}

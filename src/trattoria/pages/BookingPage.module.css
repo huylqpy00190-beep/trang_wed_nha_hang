@@ -1,0 +1,159 @@
+.bookingSplit {
+  padding-top: 38px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.areaList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.areaCard {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--c-border);
+  background: var(--c-card);
+  cursor: pointer;
+  color: var(--c-text);
+  transition: all 0.22s ease;
+}
+
+.areaCard:hover {
+  border-color: #bca58a;
+}
+
+.areaCardSelected {
+  border-color: var(--c-primary);
+  background: #fdf6ee;
+  box-shadow: 0 10px 24px rgba(168, 68, 42, 0.1);
+}
+
+.areaCard img {
+  width: 118px;
+  height: 88px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.areaCard strong {
+  font-family: var(--f-heading);
+  font-size: 16px;
+}
+
+.areaCard p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--c-muted);
+  line-height: 1.48;
+}
+
+.capPill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  white-space: nowrap;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.formPanel {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 26px;
+  padding: 34px;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.slotBtn {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #d4c5af;
+  background: #ffffff;
+  color: var(--c-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slotBtn:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.slotBtnActive {
+  background: var(--c-primary);
+  color: #f7f1e5;
+  border-color: var(--c-primary);
+}
+
+.errMsg {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--c-error);
+}
+
+.miniHistoryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--c-border);
+  font-size: 13.5px;
+}
+
+@media (max-width: 960px) {
+  .bookingSplit {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .formPanel {
+    padding: 22px 18px;
+  }
+  .twoCols {
+    grid-template-columns: 1fr;
+  }
+  .slotGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .slotBtn {
+    height: 44px;
+  }
+  .areaCard {
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+  }
+  .areaCard img {
+    width: 96px;
+    height: 82px;
+  }
+}

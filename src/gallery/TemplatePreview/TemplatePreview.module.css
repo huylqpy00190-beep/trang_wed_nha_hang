@@ -1,0 +1,239 @@
+.previewRoot {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #080a0f;
+  color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 22px;
+  background: rgba(13, 17, 26, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.leftGroup,
+.centerGroup,
+.rightGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.toolBtn,
+.toolLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.045);
+  color: #f1f5f9;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.toolBtn:hover,
+.toolLink:hover {
+  border-color: rgba(229, 184, 75, 0.55);
+  color: #fde68a;
+}
+
+.toolBtnActive {
+  background: #e5b84b;
+  border-color: #e5b84b;
+  color: #090c12;
+  font-weight: 700;
+}
+
+.templateSelect {
+  height: 38px;
+  max-width: min(320px, 64vw);
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 184, 75, 0.35);
+  background: #121724;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  text-overflow: ellipsis;
+}
+
+.openFullBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f0c75e 0%, #d49b2a 100%);
+  color: #090c12;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(212, 155, 42, 0.25);
+}
+
+.specRibbon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 22px;
+  background: #0c1019;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.metaCluster {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.subRouteStrip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.swatchGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.swatchDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.stageArea {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 20px;
+  overflow: auto;
+  background: radial-gradient(circle at 50% 0%, rgba(229, 184, 75, 0.07), transparent 60%);
+}
+
+.viewportFrameWrap {
+  position: relative;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  background: #0f172a;
+  min-height: 76vh;
+  max-width: 100%;
+}
+
+.previewIframe {
+  width: 100%;
+  height: 100%;
+  min-height: 76vh;
+  border: none;
+  display: block;
+}
+
+/* Iframe Loading Overlay */
+@keyframes previewSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.frameLoadingOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: rgba(11, 14, 22, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fde68a;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.spinnerRing {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(229, 184, 75, 0.22);
+  border-top-color: #e5b84b;
+  animation: previewSpin 0.8s linear infinite;
+}
+
+/* Empty / Invalid Template Preview State */
+.notFoundWrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 36px 20px;
+}
+
+.notFoundCard {
+  max-width: 560px;
+  width: 100%;
+  padding: 36px 28px;
+  border-radius: 22px;
+  background: rgba(18, 23, 36, 0.92);
+  border: 1px dashed rgba(229, 184, 75, 0.4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 768px) {
+  .toolbar,
+  .specRibbon {
+    padding: 10px 14px;
+  }
+
+  .subRouteStrip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .subRouteStrip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stageArea {
+    padding: 10px;
+  }
+}
