@@ -1,0 +1,70 @@
+/* ==========================================================================
+   CANONICAL RESPONSIVE BREAKPOINTS & FLUID LAYOUT TOKENS
+   Synchronized 1:1 with src/core/responsive/breakpoints.ts
+     xs:  0px    (< 480px — Compact Mobile)
+     sm:  480px  (480px..767px — Large Mobile)
+     md:  768px  (768px..1023px — Tablet Portrait)
+     lg:  1024px (1024px..1279px — Tablet Landscape / Compact Laptop)
+     xl:  1280px (1280px..1535px — Standard Desktop)
+     2xl: 1536px (>= 1536px — Wide / 4K Display)
+   ========================================================================== */
+
+:root {
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* Adaptive horizontal gutter & max-container tokens */
+  --layout-gutter: 16px;
+  --layout-max-width: 100%;
+  --layout-columns: 4;
+
+  /* Mobile viewport & hardware safe-area insets */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+@media (min-width: 480px) {
+  :root {
+    --layout-gutter: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --layout-gutter: 28px;
+    --layout-max-width: 768px;
+    --layout-columns: 8;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --layout-gutter: 36px;
+    --layout-max-width: 1080px;
+    --layout-columns: 12;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --layout-gutter: 48px;
+    --layout-max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --layout-gutter: 64px;
+    --layout-max-width: 1440px;
+  }
+}
+
+/* Container Query opt-in utility for modular per-site components */
+.cq-inline {
+  container-type: inline-size;
+}

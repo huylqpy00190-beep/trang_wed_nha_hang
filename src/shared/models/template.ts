@@ -1,36 +1,29 @@
-export const TEMPLATE_IDS = [
-  'luxury',
-  'japanese',
-  'italian',
-  'street-food',
-  'burger',
-  'seafood',
-  'vietnamese',
-  'cyberpunk',
-  'organic',
-  'cafe',
-  'steakhouse',
+export const SITE_IDS = [
+  'fine-dining',
+  'japanese-omakase',
+  'italian-trattoria',
+  'smash-burger',
+  'vietnamese-heritage',
+  'cyberpunk-izakaya',
+  'nordic-organic',
   'korean-bbq',
-  'glassmorphism',
-  'rooftop',
+  'parisian-cafe',
+  'rooftop-lounge',
 ] as const;
 
-export type TemplateId = (typeof TEMPLATE_IDS)[number];
+export type SiteId = (typeof SITE_IDS)[number];
 
-export type TemplateCategoryGroup =
-  | 'heritage-asia'
-  | 'euro-fine'
-  | 'street-grill'
-  | 'modern-lounge';
+// Alias kept so all tenant-partitioned domain services & hooks work without duplication
+export const TEMPLATE_IDS = SITE_IDS;
+export type TemplateId = SiteId;
 
-export type RestaurantType =
-  | 'fine-dining'
-  | 'asian-cuisine'
-  | 'grill-burger'
-  | 'seafood-organic'
-  | 'cafe-lounge';
+export type SiteCategoryGroup =
+  | 'haute-gastronomy'
+  | 'asian-heritage'
+  | 'craft-casual'
+  | 'modern-lifestyle';
 
-export interface TemplatePalette {
+export interface SitePalette {
   background: string;
   surface: string;
   primary: string;
@@ -40,44 +33,9 @@ export interface TemplatePalette {
   muted: string;
 }
 
-export interface TemplateFontSpec {
-  heading: string;
-  body: string;
-  accent: string;
-}
-
-export interface TemplateDesignSpec {
-  themeMode: 'dark' | 'light';
-  palette: TemplatePalette;
-  fonts: TemplateFontSpec;
-  borderRadiusToken: string;
-  layoutBlueprint: string;
-  motionSignature: string;
-  responsiveStrategy: string;
-}
-
-export interface TemplateRegistryItem {
-  id: TemplateId;
-  orderNumber: string;
-  routeBase: `/templates/${TemplateId}`;
-  previewRoute: `/preview/${TemplateId}`;
-  legacyDemoRoute?: string;
-  name: string;
-  brandName: string;
-  tagline: string;
-  description: string;
-  categoryGroup: TemplateCategoryGroup;
-  restaurantType: RestaurantType;
-  cuisineLabel: string;
-  address: string;
-  hotline: string;
-  openingHours: string;
-  heroImage: string;
-  galleryImages: string[];
-  design: TemplateDesignSpec;
-}
-
-export function isTemplateId(value: string | undefined): value is TemplateId {
+export function isSiteId(value: string | undefined): value is SiteId {
   if (!value) return false;
-  return (TEMPLATE_IDS as readonly string[]).includes(value);
+  return (SITE_IDS as readonly string[]).includes(value);
 }
+
+export const isTemplateId = isSiteId;
