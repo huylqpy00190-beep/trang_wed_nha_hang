@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { resolveSitePublicAsset } from '@assets/index';
@@ -68,10 +69,14 @@ export const ElegantNavbar: React.FC<ElegantNavbarProps> = ({ onOpenReservationM
   }, [curtainOpen]);
 
   const handleNavigateSection = (sectionId: string) => {
+    const wasCurtainOpen = curtainOpen;
     setCurtainOpen(false);
-    window.setTimeout(() => {
-      smoothScrollToAnchor(sectionId, 82);
-    }, curtainOpen ? 180 : 0);
+    window.setTimeout(
+      () => {
+        smoothScrollToAnchor(sectionId, 82);
+      },
+      wasCurtainOpen ? 160 : 0
+    );
   };
 
   const scrollToTop = () => {
@@ -134,7 +139,7 @@ export const ElegantNavbar: React.FC<ElegantNavbarProps> = ({ onOpenReservationM
               aria-expanded={curtainOpen}
               aria-label="Mở thực mục rèm nhung toàn màn hình"
             >
-              <span className={styles.curtainTriggerLabel}>Mục Lục</span>
+              <span>Mục Lục</span>
               <span className={styles.hamburgerLines} aria-hidden="true">
                 <span />
                 <span />
@@ -144,85 +149,89 @@ export const ElegantNavbar: React.FC<ElegantNavbarProps> = ({ onOpenReservationM
         </div>
       </header>
 
-      <AnimatePresence>
-        {curtainOpen && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Thực mục điều hướng L'Éclipse Nocturne"
-            className={styles.curtainBackdrop}
-            initial={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
-            animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-            exit={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
-            transition={{ duration: 0.65, ease: LUXURY_EASE }}
-          >
-            <div className={styles.curtainTop}>
-              <span className={styles.brandName}>{manifest.brandName}</span>
-              <button
-                type="button"
-                className={styles.closeBtn}
-                onClick={() => setCurtainOpen(false)}
-              >
-                <span>Đóng</span>
-                <X size={15} />
-              </button>
-            </div>
-
-            <div className={styles.curtainGrid}>
-              <div className={styles.curtainList}>
-                {LUXURY_NAV_CHAPTERS.map((ch, index) => (
-                  <motion.button
-                    key={ch.id}
-                    type="button"
-                    className={styles.curtainItemBtn}
-                    onClick={() => handleNavigateSection(ch.id)}
-                    initial={{ opacity: 0, y: 22 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.55,
-                      delay: 0.12 + index * 0.06,
-                      ease: LUXURY_EASE,
-                    }}
-                  >
-                    <span className={styles.curtainRoman}>{ch.roman}</span>
-                    <span>
-                      {ch.label}{' '}
-                      <em style={{ opacity: 0.55, fontSize: '0.72em' }}>— {ch.frenchHint}</em>
-                    </span>
-                  </motion.button>
-                ))}
-              </div>
-
-              <motion.aside
-                className={styles.curtainAside}
-                initial={{ opacity: 0, y: 20 }}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {curtainOpen && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label="Thực mục điều hướng L'Éclipse Nocturne"
+                className={styles.curtainBackdrop}
+                initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.35, ease: LUXURY_EASE }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.45, ease: LUXURY_EASE }}
               >
-                <h3 className={styles.asideHeading}>Private Concierge &amp; Salon</h3>
-                <p className={styles.asideCopy}>{manifest.address}</p>
-                <p className={styles.asideCopy}>
-                  <strong>Giờ đón khách:</strong> {manifest.openingHours}
-                  <br />
-                  <strong>Trang phục (Dress Code):</strong> Smart Elegant / Black Tie Optional
-                  <br />
-                  <strong>Đường dây Sommelier:</strong> {manifest.hotline}
-                </p>
-                <button
-                  type="button"
-                  className={styles.curtainCta}
-                  onClick={() => {
-                    setCurtainOpen(false);
-                    onOpenReservationModal();
-                  }}
-                >
-                  Đặt Bàn Tối Nay
-                </button>
-              </motion.aside>
-            </div>
-          </motion.div>
+                <div className={styles.curtainTop}>
+                  <span className={styles.brandName}>{manifest.brandName}</span>
+                  <button
+                    type="button"
+                    className={styles.closeBtn}
+                    onClick={() => setCurtainOpen(false)}
+                  >
+                    <span>Đóng</span>
+                    <X size={15} />
+                  </button>
+                </div>
+
+                <div className={styles.curtainGrid}>
+                  <div className={styles.curtainList}>
+                    {LUXURY_NAV_CHAPTERS.map((ch, index) => (
+                      <motion.button
+                        key={ch.id}
+                        type="button"
+                        className={styles.curtainItemBtn}
+                        onClick={() => handleNavigateSection(ch.id)}
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: 0.08 + index * 0.05,
+                          ease: LUXURY_EASE,
+                        }}
+                      >
+                        <span className={styles.curtainRoman}>{ch.roman}</span>
+                        <span>
+                          {ch.label}{' '}
+                          <em style={{ opacity: 0.6, fontSize: '0.72em' }}>— {ch.frenchHint}</em>
+                        </span>
+                      </motion.button>
+                    ))}
+                  </div>
+
+                  <motion.aside
+                    className={styles.curtainAside}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.25, ease: LUXURY_EASE }}
+                  >
+                    <h3 className={styles.asideHeading}>Private Concierge &amp; Salon</h3>
+                    <p className={styles.asideCopy}>{manifest.address}</p>
+                    <p className={styles.asideCopy}>
+                      <strong>Giờ đón khách:</strong> {manifest.openingHours}
+                      <br />
+                      <strong>Trang phục (Dress Code):</strong> Smart Elegant
+                      <br />
+                      <strong>Đường dây Sommelier:</strong> {manifest.hotline}
+                    </p>
+                    <button
+                      type="button"
+                      className={styles.curtainCta}
+                      onClick={() => {
+                        setCurtainOpen(false);
+                        onOpenReservationModal();
+                      }}
+                    >
+                      Đặt Bàn Tối Nay
+                    </button>
+                  </motion.aside>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 };

@@ -1,0 +1,289 @@
+/* ==========================================================================
+   EDITORIAL LAYOUT & REFINED NEGATIVE SPACE FOR WEBSITE 01
+   ========================================================================== */
+
+.section {
+  padding: clamp(5rem, 9vw, 8.75rem) var(--layout-gutter);
+}
+
+.sectionElevated {
+  padding: clamp(5rem, 9vw, 8.75rem) var(--layout-gutter);
+  background-color: var(--site-bg-elevated);
+  border-top: 1px solid var(--lux-hairline);
+  border-bottom: 1px solid var(--lux-hairline);
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.sectionHeaderCenter {
+  max-width: 720px;
+  margin: 0 auto clamp(3rem, 6vw, 4.75rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.sectionHeaderSplit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(2.75rem, 5.5vw, 4.5rem);
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--lux-hairline);
+}
+
+.eyebrow {
+  font-family: var(--site-font-roman);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--site-primary);
+}
+
+.displayHeading {
+  margin: 0;
+  font-family: var(--site-font-heading);
+  font-weight: 300;
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  line-height: 1.12;
+  color: var(--site-text);
+}
+
+.displayItalic {
+  font-style: italic;
+  color: var(--site-accent);
+}
+
+.sectionLead {
+  margin: 0;
+  max-width: 580px;
+  font-size: 0.94rem;
+  line-height: 1.82;
+  color: var(--site-muted);
+}
+
+/* Section 3: Restaurant Introduction (Editorial Split + Overlapping Photography) */
+.introGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .introGrid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.introProse {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dropcapParagraph {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.9;
+  color: var(--site-muted);
+}
+
+.dropcapParagraph::first-letter {
+  float: left;
+  font-family: var(--site-font-heading);
+  font-size: 3.8rem;
+  line-height: 0.84;
+  padding-right: 14px;
+  padding-top: 4px;
+  color: var(--site-primary);
+}
+
+.introCollage {
+  position: relative;
+  padding-bottom: 42px;
+}
+
+.primaryIntroFrame {
+  border: 1px solid var(--lux-hairline);
+}
+
+.secondaryIntroFrame {
+  width: 56%;
+  position: absolute;
+  right: -12px;
+  bottom: 0;
+  border: 1px solid var(--lux-hairline-strong);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+  background: var(--site-bg);
+  padding: 6px;
+}
+
+@media (max-width: 640px) {
+  .secondaryIntroFrame {
+    right: 8px;
+    width: 62%;
+  }
+}
+
+.statsBar {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--lux-hairline);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+@media (min-width: 900px) {
+  .statsBar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.statNumber {
+  font-family: var(--site-font-heading);
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 300;
+  color: var(--site-primary);
+  line-height: 1;
+}
+
+.statLabel {
+  font-family: var(--site-font-roman);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--site-text);
+}
+
+.statDetail {
+  font-size: 0.82rem;
+  color: var(--site-subtle);
+}
+
+/* Section 8: Editorial Press & Patron Testimonials */
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+}
+
+@media (min-width: 960px) {
+  .testimonialsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pressCard {
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  background: var(--site-surface);
+  border: 1px solid var(--lux-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  transition: border-color 0.45s var(--lux-ease), transform 0.45s var(--lux-ease);
+}
+
+.pressCard:hover {
+  border-color: var(--lux-hairline-strong);
+  transform: translateY(-4px);
+}
+
+.pressPublication {
+  font-family: var(--site-font-roman);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--site-primary);
+}
+
+.pressDistinction {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--site-accent);
+}
+
+.pressQuote {
+  margin: 18px 0 0;
+  font-family: var(--site-font-heading);
+  font-style: italic;
+  font-size: clamp(1.18rem, 1.45vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--site-text);
+}
+
+.pressAuthor {
+  padding-top: 16px;
+  border-top: 1px solid rgba(201, 169, 110, 0.14);
+  font-size: 0.8rem;
+  color: var(--site-muted);
+}
+
+.pressAuthor strong {
+  display: block;
+  color: var(--site-text);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+/* Section 9: Inline Concierge Reservation Suite */
+.reservationLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4rem);
+  align-items: start;
+}
+
+@media (min-width: 1040px) {
+  .reservationLayout {
+    grid-template-columns: 0.72fr 1.28fr;
+  }
+}
+
+.conciergeSidebar {
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  background: var(--site-surface);
+  border: 1px solid var(--lux-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.conciergeRuleList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--site-muted);
+}
+
+.conciergeRuleItem strong {
+  display: block;
+  font-family: var(--site-font-roman);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--site-primary);
+  margin-bottom: 4px;
+}
+
+.reservationFormFrame {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background: var(--site-surface);
+  border: 1px solid var(--lux-hairline);
+}

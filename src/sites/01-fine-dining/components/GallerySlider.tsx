@@ -60,6 +60,7 @@ export const GallerySlider: React.FC = () => {
                 src={current.image}
                 alt={current.title}
                 aspectRatio="16 / 10"
+                priority
                 sizes="(max-width: 980px) 100vw, 65vw"
                 fallbackLabel={current.title}
                 fallbackBg="#121216"

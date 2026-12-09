@@ -67,8 +67,10 @@ export const FullscreenHero: React.FC<FullscreenHeroProps> = ({
         </motion.div>
 
         <h1 className={styles.headline}>
-          <LuxuryTextReveal delay={0.1}>Bản Giao Hưởng Ánh Nến</LuxuryTextReveal>
-          <LuxuryTextReveal delay={0.24}>
+          <LuxuryTextReveal immediate delay={0.08}>
+            Bản Giao Hưởng Ánh Nến
+          </LuxuryTextReveal>
+          <LuxuryTextReveal immediate delay={0.22}>
             <span className={styles.italicGold}>&amp; Nghệ Thuật Vị Giác Vĩnh Cửu</span>
           </LuxuryTextReveal>
         </h1>
