@@ -1,0 +1,187 @@
+.card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: center;
+  padding: clamp(2rem, 4vw, 3.25rem) 0;
+  border-bottom: 1px solid var(--lux-hairline);
+}
+
+.card:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 920px) {
+  .card {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .cardReversed .mediaCol {
+    order: 2;
+  }
+
+  .cardReversed .contentCol {
+    order: 1;
+  }
+}
+
+.mediaFrame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--lux-hairline);
+  background: var(--site-surface);
+}
+
+.mediaFrame::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  pointer-events: none;
+  transition: inset 0.6s var(--lux-ease), border-color 0.6s var(--lux-ease);
+}
+
+.card:hover .mediaFrame::after {
+  inset: 18px;
+  border-color: rgba(232, 211, 166, 0.55);
+}
+
+.dishPhoto {
+  transition: transform 1.15s var(--lux-ease);
+}
+
+.card:hover .dishPhoto {
+  transform: scale(1.05);
+}
+
+.contentCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metaHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.romanAct {
+  font-family: var(--site-font-roman);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: var(--site-primary);
+}
+
+.provenance {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--site-subtle);
+}
+
+.frenchTitle {
+  margin: 0;
+  font-family: var(--site-font-heading);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.6vw, 1.38rem);
+  color: var(--site-accent);
+}
+
+.vnTitle {
+  margin: -6px 0 0;
+  font-family: var(--site-font-heading);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  line-height: 1.18;
+  color: var(--site-text);
+}
+
+.description {
+  margin: 4px 0 0;
+  font-size: 0.93rem;
+  line-height: 1.82;
+  color: var(--site-muted);
+}
+
+.sommelierBox {
+  margin-top: 6px;
+  padding: 16px 18px;
+  background: rgba(20, 20, 25, 0.85);
+  border-left: 2px solid var(--site-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pairingHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--site-font-roman);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--site-primary);
+}
+
+.pairingWine {
+  font-family: var(--site-font-heading);
+  font-size: 1.12rem;
+  color: var(--site-text);
+}
+
+.pairingNote {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--site-muted);
+  font-style: italic;
+}
+
+.footerRow {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(201, 169, 110, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.priceTag {
+  font-family: var(--site-font-heading);
+  font-size: 1.25rem;
+  color: var(--site-accent);
+}
+
+.priceHint {
+  font-family: var(--site-font-body);
+  font-size: 0.74rem;
+  color: var(--site-subtle);
+  margin-left: 8px;
+}
+
+.reserveCreationBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  background: transparent;
+  border: 0;
+  color: var(--site-primary);
+  font-family: var(--site-font-roman);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.35s var(--lux-ease), transform 0.35s var(--lux-ease);
+}
+
+.reserveCreationBtn:hover {
+  color: var(--site-accent);
+  transform: translateX(5px);
+}

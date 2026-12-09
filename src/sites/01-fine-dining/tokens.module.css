@@ -1,0 +1,39 @@
+.siteScope {
+  /* Core Palette: Obsidian Black, Champagne 24K Gold, Cream Ivory */
+  --site-bg: #09090b;
+  --site-bg-elevated: #0f0f13;
+  --site-surface: #141419;
+  --site-surface-soft: #1a1a21;
+  --site-primary: #c9a96e;
+  --site-secondary: #4a1c24;
+  --site-accent: #e8d3a6;
+  --site-text: #f6f1e7;
+  --site-muted: #a8a093;
+  --site-subtle: #706a5f;
+
+  /* Hairlines & Luxury Borders */
+  --lux-hairline: rgba(201, 169, 110, 0.22);
+  --lux-hairline-strong: rgba(201, 169, 110, 0.48);
+  --lux-glass: rgba(9, 9, 11, 0.86);
+
+  /* Typography & Geometry */
+  --site-radius: 2px;
+  --site-focus-color: #c9a96e;
+  --site-font-heading: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --site-font-roman: 'Cinzel', Georgia, serif;
+  --site-font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --lux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  min-height: 100dvh;
+  background-color: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-font-body);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  selection-background-color: #c9a96e;
+}
+
+.siteScope ::selection {
+  background: rgba(201, 169, 110, 0.32);
+  color: #fff9ef;
+}

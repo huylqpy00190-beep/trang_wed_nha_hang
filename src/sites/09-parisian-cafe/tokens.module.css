@@ -1,0 +1,17 @@
+.siteScope {
+  --site-bg: #fff9f5;
+  --site-surface: #f7ece4;
+  --site-primary: #8e5543;
+  --site-secondary: #c98a82;
+  --site-accent: #b5894a;
+  --site-text: #2b1e1a;
+  --site-muted: #7a655d;
+  --site-radius: 24px;
+  --site-focus-color: #8e5543;
+  --site-font-heading: 'Bodoni Moda', Georgia, serif;
+  --site-font-body: 'Mulish', system-ui, sans-serif;
+  min-height: 100dvh;
+  background-color: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-font-body);
+}

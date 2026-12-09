@@ -1,0 +1,17 @@
+.siteScope {
+  --site-bg: #faf4e8;
+  --site-surface: #f1e6d2;
+  --site-primary: #a63a22;
+  --site-secondary: #3d5a45;
+  --site-accent: #c88a36;
+  --site-text: #261c15;
+  --site-muted: #6e5d4f;
+  --site-radius: 12px;
+  --site-focus-color: #a63a22;
+  --site-font-heading: 'Playfair Display', Georgia, serif;
+  --site-font-body: 'Lora', Georgia, serif;
+  min-height: 100dvh;
+  background-color: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-font-body);
+}

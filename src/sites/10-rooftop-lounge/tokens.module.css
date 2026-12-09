@@ -1,0 +1,17 @@
+.siteScope {
+  --site-bg: #080c17;
+  --site-surface: #11182b;
+  --site-primary: #e09f5a;
+  --site-secondary: #334e7b;
+  --site-accent: #f3c892;
+  --site-text: #eef2fa;
+  --site-muted: #8e9bb5;
+  --site-radius: 14px;
+  --site-focus-color: #e09f5a;
+  --site-font-heading: 'Josefin Sans', system-ui, sans-serif;
+  --site-font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  min-height: 100dvh;
+  background-color: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-font-body);
+}

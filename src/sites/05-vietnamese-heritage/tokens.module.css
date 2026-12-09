@@ -1,0 +1,17 @@
+.siteScope {
+  --site-bg: #121815;
+  --site-surface: #1b2520;
+  --site-primary: #d4a359;
+  --site-secondary: #8f2d22;
+  --site-accent: #4e8c73;
+  --site-text: #f4ede1;
+  --site-muted: #a3aba5;
+  --site-radius: 6px;
+  --site-focus-color: #d4a359;
+  --site-font-heading: 'Philosopher', Georgia, serif;
+  --site-font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  min-height: 100dvh;
+  background-color: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-font-body);
+}

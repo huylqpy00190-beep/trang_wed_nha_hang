@@ -24,9 +24,28 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-motion': ['motion'],
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/react-dom/') ||
+            id.includes('node_modules/scheduler/') ||
+            id.includes('node_modules/react-router')
+          ) {
+            return 'vendor-react';
+          }
+          if (
+            id.includes('node_modules/motion') ||
+            id.includes('node_modules/framer-motion')
+          ) {
+            return 'vendor-motion';
+          }
+          if (
+            id.includes('/src/i18n/translationsDeEn') ||
+            id.includes('/src/i18n/dynamicPatterns')
+          ) {
+            return 'i18n-dictionary';
+          }
+          return undefined;
         },
       },
     },
